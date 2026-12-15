@@ -1,0 +1,2418 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agenda & Notulen Rapat — MIN 5 Pesisir Selatan</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Amiri (untuk sentuhan kaligrafi/formal) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:wght@700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Times New Roman"', 'Times', 'serif'],
+          },
+          colors: {
+            madrasah: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              200: '#a7f3d0',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            },
+            gold: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+              700: '#b45309',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #047857;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #065f46;
+    }
+
+    /* Islamic Geometric Subtle Pattern for Header */
+    .madrasah-pattern {
+      background-color: #065f46;
+      background-image: radial-gradient(rgba(251, 191, 36, 0.14) 1px, transparent 1px),
+                        radial-gradient(rgba(251, 191, 36, 0.1) 1px, #065f46 1px);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+
+    /* Print Styles (A4 Official Document) */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 14mm 16mm 16mm 16mm;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-family: "Times New Roman", Times, serif !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      /* Sembunyikan seluruh UI aplikasi saat mencetak */
+      .no-print {
+        display: none !important;
+      }
+
+      /* Tampilkan area cetak saja */
+      #print-area {
+        display: block !important;
+        position: static !important;
+        width: 100% !important;
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: #ffffff !important;
+      }
+
+      .print-page-break {
+        page-break-before: always;
+      }
+
+      table.print-table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      table.print-table th,
+      table.print-table td {
+        border: 1px solid #000000 !important;
+        padding: 6px 8px;
+        font-size: 11pt;
+      }
+      table.print-table th {
+        background-color: #f3f4f6 !important;
+        font-weight: bold;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- ==================== AREA CETAK RESMI (A4) ==================== -->
+  <div id="print-area" class="hidden bg-white text-black font-serif"></div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast-container" class="no-print fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- ==================== CUSTOM CONFIRM MODAL ==================== -->
+  <div id="confirm-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 border border-slate-100 transform transition-all">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-triangle-exclamation text-lg"></i>
+        </div>
+        <h3 id="confirm-title" class="text-lg font-bold text-slate-900">Konfirmasi Tindakan</h3>
+      </div>
+      <p id="confirm-message" class="text-sm text-slate-600 leading-relaxed mb-6">Apakah Anda yakin ingin melanjutkan?</p>
+      <div class="flex justify-end gap-3">
+        <button id="confirm-cancel-btn" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition">
+          Batal
+        </button>
+        <button id="confirm-ok-btn" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 shadow-sm transition">
+          Ya, Lanjutkan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PREVIEW MODAL NOTULEN ==================== -->
+  <div id="preview-modal" class="no-print fixed inset-0 z-40 hidden items-center justify-center bg-slate-900/75 backdrop-blur-sm p-2 sm:p-6 overflow-y-auto">
+    <div class="bg-slate-100 rounded-2xl shadow-2xl max-w-4xl w-full my-auto flex flex-col max-h-[94vh] border border-slate-200 overflow-hidden">
+      <!-- Modal Header -->
+      <div class="bg-madrasah-900 text-white px-5 py-4 flex flex-wrap items-center justify-between gap-3 border-b-2 border-gold-500">
+        <div class="flex items-center gap-3">
+          <i class="fa-solid fa-file-pdf text-gold-400 text-xl"></i>
+          <div>
+            <h3 class="font-bold text-base sm:text-lg leading-tight">Pratinjau Dokumen Resmi (Siap Cetak / PDF)</h3>
+            <p class="text-xs text-madrasah-200">Format Kertas A4 — Kop Surat Resmi MIN 5 Pesisir Selatan</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="executePrintFromPreview()" class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-600 text-slate-950 font-bold text-sm flex items-center gap-2 shadow-md transition">
+            <i class="fa-solid fa-print"></i> Cetak / Simpan PDF
+          </button>
+          <button onclick="closePreviewModal()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition" title="Tutup Pratinjau">
+            <i class="fa-solid fa-xmark text-lg"></i>
+          </button>
+        </div>
+      </div>
+      <!-- Modal Body (A4 Paper Simulation) -->
+      <div class="p-4 sm:p-8 overflow-y-auto flex-1 bg-slate-200/80">
+        <div id="preview-paper-content" class="bg-white text-black font-serif shadow-xl mx-auto p-6 sm:p-12 max-w-[210mm] min-h-[297mm] border border-slate-300">
+          <!-- Konten A4 dirender di sini -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== APP HEADER / NAVBAR ==================== -->
+  <header class="no-print madrasah-pattern text-white shadow-lg border-b-4 border-gold-500 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <!-- Brand & Logo -->
+        <div class="flex items-center gap-3.5">
+          <div id="header-logo-wrapper" class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white p-1.5 shadow-md flex items-center justify-center shrink-0 border-2 border-gold-400">
+            <!-- SVG Logo Kemenag / Madrasah -->
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-gold-500 text-slate-950">
+                Sistem Administrasi Madrasah
+              </span>
+              <span id="sync-status-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-madrasah-900/80 text-madrasah-100 border border-madrasah-500/40 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span id="sync-status-text">Menghubungkan Cloud...</span>
+              </span>
+            </div>
+            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white mt-0.5">
+              AGENDA & NOTULEN RAPAT MADRASAH
+            </h1>
+            <p id="header-madrasah-subtitle" class="text-xs sm:text-sm text-madrasah-100 font-medium">
+              MIN 5 Pesisir Selatan • Tahun Pelajaran 2026/2027
+            </p>
+          </div>
+        </div>
+
+        <!-- Quick Action Button -->
+        <div class="flex items-center gap-2 self-start md:self-auto">
+          <button onclick="openNewMeetingForm()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-slate-950 font-bold text-sm shadow-lg shadow-black/20 flex items-center gap-2 transition transform active:scale-95">
+            <i class="fa-solid fa-plus-circle text-base"></i>
+            <span>Buat Agenda Rapat</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="mt-4 pt-3 border-t border-white/15 flex items-center gap-1.5 overflow-x-auto pb-1" aria-label="Menu Utama">
+        <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-tab active-tab px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 whitespace-nowrap transition">
+          <i class="fa-solid fa-chart-pie"></i>
+          <span>Dashboard</span>
+        </button>
+        <button onclick="switchTab('form')" data-tab="form" class="nav-tab px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 whitespace-nowrap transition">
+          <i class="fa-solid fa-file-signature"></i>
+          <span id="nav-form-label">Input Rapat & Notulen</span>
+        </button>
+        <button onclick="switchTab('history')" data-tab="history" class="nav-tab px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 whitespace-nowrap transition">
+          <i class="fa-solid fa-folder-open"></i>
+          <span>Riwayat & Laporan</span>
+          <span id="badge-total-meetings" class="ml-1 px-2 py-0.5 text-xs rounded-full bg-white/20 text-white">0</span>
+        </button>
+        <button onclick="switchTab('tasks')" data-tab="tasks" class="nav-tab px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 whitespace-nowrap transition">
+          <i class="fa-solid fa-list-check"></i>
+          <span>Tindak Lanjut</span>
+          <span id="badge-pending-tasks" class="ml-1 px-2 py-0.5 text-xs rounded-full bg-gold-500 text-slate-950 font-bold">0</span>
+        </button>
+        <button onclick="switchTab('settings')" data-tab="settings" class="nav-tab px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 whitespace-nowrap transition">
+          <i class="fa-solid fa-gears"></i>
+          <span>Pengaturan Madrasah</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main class="no-print flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ==================== TAB 1: DASHBOARD ==================== -->
+    <section id="tab-dashboard" class="tab-content space-y-6">
+      <!-- Welcome Banner -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 flex flex-col lg:flex-row lg:items-center justify-between gap-4 relative overflow-hidden">
+        <div class="relative z-10">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-madrasah-700 bg-madrasah-50 px-3 py-1 rounded-full border border-madrasah-200 mb-2">
+            <i class="fa-solid fa-mosque"></i> Assalamu'alaikum Warahmatullahi Wabarakatuh
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+            Selamat Datang di Portal Notulensi <span id="dash-madrasah-name" class="text-madrasah-700">MIN 5 Pesisir Selatan</span>
+          </h2>
+          <p class="text-sm text-slate-600 mt-1 max-w-2xl">
+            Kelola agenda rapat dewan guru, pencatatan hasil keputusan musyawarah, pemantauan tugas tindak lanjut, hingga pencetakan notulen resmi ber-kop madrasah secara rapi dan terarsip.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2.5 relative z-10 shrink-0">
+          <button onclick="openNewMeetingForm()" class="px-4 py-2.5 rounded-xl bg-madrasah-700 hover:bg-madrasah-800 text-white font-semibold text-sm flex items-center gap-2 shadow-sm transition">
+            <i class="fa-solid fa-plus"></i> Rapat Baru
+          </button>
+          <button onclick="switchTab('history')" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm flex items-center gap-2 transition">
+            <i class="fa-solid fa-print"></i> Cetak Laporan Periode
+          </button>
+        </div>
+      </div>
+
+      <!-- Statistics Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 border-l-4 border-l-madrasah-700">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Total Agenda Rapat</p>
+              <h3 id="stat-total-meetings" class="text-3xl font-extrabold text-slate-900 mt-1">0</h3>
+            </div>
+            <div class="w-12 h-12 rounded-2xl bg-madrasah-50 text-madrasah-700 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-calendar-check"></i>
+            </div>
+          </div>
+          <p class="text-xs text-slate-500 mt-3">Seluruh arsip rapat tersimpan</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 border-l-4 border-l-gold-500">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Rapat Bulan Ini</p>
+              <h3 id="stat-month-meetings" class="text-3xl font-extrabold text-slate-900 mt-1">0</h3>
+            </div>
+            <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-calendar-day"></i>
+            </div>
+          </div>
+          <p id="stat-month-label" class="text-xs text-slate-500 mt-3">Periode bulan berjalan</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 border-l-4 border-l-emerald-500">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Tindak Lanjut Selesai</p>
+              <h3 id="stat-tasks-done" class="text-3xl font-extrabold text-emerald-700 mt-1">0</h3>
+            </div>
+            <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-circle-check"></i>
+            </div>
+          </div>
+          <p class="text-xs text-slate-500 mt-3">Keputusan telah direalisasikan</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 border-l-4 border-l-rose-500">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Tindak Lanjut Aktif</p>
+              <h3 id="stat-tasks-pending" class="text-3xl font-extrabold text-rose-600 mt-1">0</h3>
+            </div>
+            <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-hourglass-half"></i>
+            </div>
+          </div>
+          <p class="text-xs text-slate-500 mt-3">Status Belum Dikerjakan & Proses</p>
+        </div>
+      </div>
+
+      <!-- Two Columns: Recent Meetings & Priority Action Items -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Recent Meetings (7 Cols) -->
+        <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200/80 flex flex-col">
+          <div class="p-5 border-b border-slate-100 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-lg bg-madrasah-100 text-madrasah-700 flex items-center justify-center">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+              </span>
+              <h3 class="font-bold text-slate-900">Agenda & Notulen Rapat Terbaru</h3>
+            </div>
+            <button onclick="switchTab('history')" class="text-xs font-bold text-madrasah-700 hover:text-madrasah-800 hover:underline">
+              Lihat Semua →
+            </button>
+          </div>
+          <div id="dash-recent-meetings" class="p-5 space-y-3 flex-1">
+            <!-- Diisi dinamis JS -->
+          </div>
+        </div>
+
+        <!-- Urgent Action Items (5 Cols) -->
+        <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200/80 flex flex-col">
+          <div class="p-5 border-b border-slate-100 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center">
+                <i class="fa-solid fa-bell"></i>
+              </span>
+              <h3 class="font-bold text-slate-900">Tugas Tindak Lanjut Prioritas</h3>
+            </div>
+            <button onclick="switchTab('tasks')" class="text-xs font-bold text-madrasah-700 hover:text-madrasah-800 hover:underline">
+              Kelola Tugas →
+            </button>
+          </div>
+          <div id="dash-priority-tasks" class="p-5 space-y-3 flex-1">
+            <!-- Diisi dinamis JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: FORM INPUT / EDIT RAPAT & NOTULEN ==================== -->
+    <section id="tab-form" class="tab-content hidden space-y-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+        <!-- Form Header -->
+        <div class="bg-madrasah-800 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-3 border-b-2 border-gold-500">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-gold-400">
+              <i class="fa-solid fa-pen-to-square text-lg"></i>
+            </div>
+            <div>
+              <h2 id="form-page-title" class="text-lg font-bold">Buat Agenda & Notulen Rapat Baru</h2>
+              <p class="text-xs text-madrasah-200">Lengkapi rincian pelaksanaan, peserta, pembahasan, keputusan, dan tindak lanjut.</p>
+            </div>
+          </div>
+          <button type="button" onclick="resetMeetingForm()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-rotate-left"></i> Reset Formulir
+          </button>
+        </div>
+
+        <form id="meeting-form" onsubmit="handleSaveMeeting(event)" class="p-6 space-y-8">
+          <input type="hidden" id="meeting-id" value="" />
+
+          <!-- BAGIAN 1: IDENTITAS & PELAKSANAAN RAPAT -->
+          <div>
+            <h3 class="text-sm font-extrabold uppercase tracking-wider text-madrasah-800 border-b border-slate-200 pb-2 mb-4 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-madrasah-700 text-white text-xs flex items-center justify-center">1</span>
+              Identitas & Waktu Pelaksanaan Rapat
+            </h3>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+              <div class="md:col-span-8">
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Judul / Agenda Rapat <span class="text-rose-600">*</span></label>
+                <input type="text" id="meeting-title" required placeholder="Contoh: Rapat Dewan Guru Persiapan Asesmen Sumatif Akhir Semester Ganjil"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-madrasah-600 focus:ring-2 focus:ring-madrasah-500/20 outline-none text-sm" />
+              </div>
+
+              <div class="md:col-span-4">
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Jenis Rapat <span class="text-rose-600">*</span></label>
+                <select id="meeting-type" required
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-madrasah-600 focus:ring-2 focus:ring-madrasah-500/20 outline-none text-sm bg-white">
+                  <!-- Diisi dinamis dari Pengaturan -->
+                </select>
+              </div>
+
+              <div class="md:col-span-4">
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Nomor Surat / Notulen</label>
+                <input type="text" id="meeting-number" placeholder="Contoh: B-042/Mi.03.01.05/PP.00.4/12/2026"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-madrasah-600 focus:ring-2 focus:ring-madrasah-500/20 outline-none text-sm" />
+              </div>
+
+              <div class="md:col-span-3">
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Tanggal Pelaksanaan <span class="text-rose-600">*</span></label>
+                <input type="date" id="meeting-date" required
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-madrasah-600 focus:ring-2 focus:ring-madrasah-500/20 outline-none text-sm" />
+              </div>
+
+              <div class="md:col-span-2">
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Waktu Mulai <span class="text-rose-600">*</span></label>
+                <input type="time" id="meeting-time-start" required value="08:30"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-madrasah-600 focus:ring-2 focus:ring-madrasah-500/20 outline-none text-sm" />
+              </div>
+
+              <div class="md:col-span-3">
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Waktu Selesai</label>
+                <input type="text" id="meeting-time-end" value="11:30 WIB" placeholder="Contoh: 11:30 WIB / Selesai"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-madrasah-600 focus:ring-2 focus:ring-madrasah-500/20 outline-none text-sm" />
+              </div>
+
+              <div class="md:col-span-4">
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Tempat Pelaksanaan <span class="text-rose-600">*</span></label>
+                <input type="text" id="meeting-location" required value="Ruang Majelis Guru MIN 5 Pesisir Selatan"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-madrasah-600 focus:ring-2 focus:ring-madrasah-500/20 outline-none text-sm" />
+              </div>
+
+              <div class="md:col-span-4">
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Pimpinan Rapat <span class="text-rose-600">*</span></label>
+                <div class="relative">
+                  <input type="text" id="meeting-leader" list="staff-datalist" required placeholder="Pilih atau ketik pimpinan rapat..."
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-madrasah-600 focus:ring-2 focus:ring-madrasah-500/20 outline-none text-sm" />
+                </div>
+              </div>
+
+              <div class="md:col-span-4">
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Notulis Rapat <span class="text-rose-600">*</span></label>
+                <div class="relative">
+                  <input type="text" id="meeting-secretary" list="staff-datalist" required placeholder="Pilih atau ketik nama notulis..."
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-madrasah-600 focus:ring-2 focus:ring-madrasah-500/20 outline-none text-sm" />
+                </div>
+              </div>
+              <datalist id="staff-datalist"></datalist>
+            </div>
+          </div>
+
+          <!-- BAGIAN 2: DAFTAR PESERTA RAPAT -->
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2 mb-4">
+              <h3 class="text-sm font-extrabold uppercase tracking-wider text-madrasah-800 flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-madrasah-700 text-white text-xs flex items-center justify-center">2</span>
+                Daftar Peserta Rapat (<span id="participant-count-badge">0</span> Peserta)
+              </h3>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="selectAllStaffParticipants()" class="px-3 py-1.5 rounded-lg bg-madrasah-50 hover:bg-madrasah-100 text-madrasah-800 border border-madrasah-200 text-xs font-bold transition">
+                  <i class="fa-solid fa-users-check mr-1"></i> Pilih Semua Guru/Pegawai
+                </button>
+                <button type="button" onclick="addManualParticipantRow()" class="px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold transition">
+                  <i class="fa-solid fa-user-plus mr-1"></i> Tambah Peserta Manual
+                </button>
+              </div>
+            </div>
+
+            <!-- Quick Checklist dari Master Guru -->
+            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 mb-4">
+              <p class="text-xs font-bold text-slate-600 mb-2.5">
+                <i class="fa-solid fa-hand-pointer text-madrasah-700 mr-1"></i> Klik nama guru/pegawai MIN 5 Pesisir Selatan di bawah ini untuk menambahkan/menghapus dari daftar hadir:
+              </p>
+              <div id="staff-quick-pills" class="flex flex-wrap gap-2">
+                <!-- Diisi dinamis dari daftar guru -->
+              </div>
+            </div>
+
+            <!-- Tabel Peserta Terpilih -->
+            <div class="overflow-x-auto border border-slate-200 rounded-xl">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-100 text-slate-700 text-xs uppercase">
+                    <th class="py-2.5 px-3 w-10 text-center">No</th>
+                    <th class="py-2.5 px-3">Nama Peserta</th>
+                    <th class="py-2.5 px-3">Jabatan / Unsur</th>
+                    <th class="py-2.5 px-3 w-40">Status Kehadiran</th>
+                    <th class="py-2.5 px-3 w-14 text-center">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="participants-tbody" class="divide-y divide-slate-200 text-sm">
+                  <!-- Baris peserta dirender di sini -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- BAGIAN 3: CATATAN PEMBAHASAN & KEPUTUSAN -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div>
+              <h3 class="text-sm font-extrabold uppercase tracking-wider text-madrasah-800 border-b border-slate-200 pb-2 mb-3 flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-madrasah-700 text-white text-xs flex items-center justify-center">3</span>
+                Catatan Pembahasan Rapat <span class="text-rose-600">*</span>
+              </h3>
+              <p class="text-xs text-slate-500 mb-2">Tuliskan jalannya rapat, sambutan pimpinan, serta poin-poin diskusi/masukan peserta.</p>
+              <textarea id="meeting-discussion" rows="8" required
+                placeholder="1. Pembukaan oleh Kepala Madrasah dengan membaca Basmalah...&#10;2. Pemaparan program kerja / evaluasi kegiatan...&#10;3. Tanggapan dan usulan dari dewan guru..."
+                class="w-full p-3.5 rounded-xl border border-slate-300 focus:border-madrasah-600 focus:ring-2 focus:ring-madrasah-500/20 outline-none text-sm leading-relaxed"></textarea>
+            </div>
+
+            <div>
+              <h3 class="text-sm font-extrabold uppercase tracking-wider text-madrasah-800 border-b border-slate-200 pb-2 mb-3 flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-gold-600 text-white text-xs flex items-center justify-center">4</span>
+                Kesimpulan & Hasil Keputusan Rapat <span class="text-rose-600">*</span>
+              </h3>
+              <p class="text-xs text-slate-500 mb-2">Tuliskan keputusan resmi yang disepakati bersama untuk dijadikan dasar pelaksanaan.</p>
+              <textarea id="meeting-decisions" rows="8" required
+                placeholder="1. Disepakati bahwa pelaksanaan kegiatan dimulai pada...&#10;2. Seluruh wali kelas wajib melengkapi administrasi paling lambat...&#10;3. Pembentukan panitia pelaksana kegiatan..."
+                class="w-full p-3.5 rounded-xl border border-slate-300 focus:border-madrasah-600 focus:ring-2 focus:ring-madrasah-500/20 outline-none text-sm leading-relaxed"></textarea>
+            </div>
+          </div>
+
+          <!-- BAGIAN 4: DAFTAR TUGAS / TINDAK LANJUT -->
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2 mb-4">
+              <h3 class="text-sm font-extrabold uppercase tracking-wider text-madrasah-800 flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-madrasah-700 text-white text-xs flex items-center justify-center">5</span>
+                Daftar Tugas / Tindak Lanjut (Action Items)
+              </h3>
+              <button type="button" onclick="addActionItemRow()" class="px-3.5 py-1.5 rounded-xl bg-madrasah-700 hover:bg-madrasah-800 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
+                <i class="fa-solid fa-plus"></i> Tambah Tugas Tindak Lanjut
+              </button>
+            </div>
+
+            <div class="overflow-x-auto border border-slate-200 rounded-xl">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-100 text-slate-700 text-xs uppercase">
+                    <th class="py-2.5 px-3 w-10 text-center">No</th>
+                    <th class="py-2.5 px-3 min-w-[240px]">Uraian Tugas / Tindak Lanjut</th>
+                    <th class="py-2.5 px-3 min-w-[180px]">Penanggung Jawab</th>
+                    <th class="py-2.5 px-3 w-40">Batas Waktu</th>
+                    <th class="py-2.5 px-3 w-44">Status</th>
+                    <th class="py-2.5 px-3 w-14 text-center">Hapus</th>
+                  </tr>
+                </thead>
+                <tbody id="action-items-tbody" class="divide-y divide-slate-200 text-sm">
+                  <!-- Baris tindak lanjut dirender di sini -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- SUBMIT BAR -->
+          <div class="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+            <button type="button" onclick="switchTab('history')" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">
+              Batal
+            </button>
+            <div class="flex flex-wrap items-center gap-3">
+              <button type="submit" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-madrasah-700 to-madrasah-800 hover:from-madrasah-800 hover:to-madrasah-900 text-white font-bold text-sm shadow-lg shadow-madrasah-900/20 flex items-center gap-2 transition">
+                <i class="fa-solid fa-floppy-disk text-gold-400"></i>
+                <span>Simpan Agenda & Notulen Rapat</span>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: RIWAYAT RAPAT & LAPORAN PERIODE ==================== -->
+    <section id="tab-history" class="tab-content hidden space-y-6">
+      <!-- Filter & Search Card -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900">Arsip Riwayat Rapat & Laporan Periode</h2>
+            <p class="text-xs text-slate-500">Cari notulen rapat, saring berdasarkan jenis kegiatan atau rentang tanggal, dan cetak rekapitulasi laporan.</p>
+          </div>
+          <button onclick="printPeriodReport()" class="px-4 py-2.5 rounded-xl bg-madrasah-800 hover:bg-madrasah-900 text-white font-bold text-xs sm:text-sm flex items-center gap-2 shadow-sm transition">
+            <i class="fa-solid fa-file-lines text-gold-400"></i>
+            <span>Cetak Rekap Laporan Periode</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 pt-2 border-t border-slate-100">
+          <div class="lg:col-span-4 relative">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-400 text-sm"></i>
+            <input type="text" id="filter-search" oninput="renderHistoryList()" placeholder="Cari judul, pembahasan, atau pimpinan..."
+              class="w-full pl-9 pr-3.5 py-2 rounded-xl border border-slate-300 focus:border-madrasah-600 outline-none text-sm" />
+          </div>
+
+          <div class="lg:col-span-3">
+            <select id="filter-type" onchange="renderHistoryList()"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-madrasah-600 outline-none text-sm bg-white">
+              <option value="">Semua Jenis Rapat</option>
+            </select>
+          </div>
+
+          <div class="lg:col-span-2">
+            <input type="date" id="filter-date-start" onchange="renderHistoryList()" title="Dari Tanggal"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-madrasah-600 outline-none text-sm" />
+          </div>
+
+          <div class="lg:col-span-2">
+            <input type="date" id="filter-date-end" onchange="renderHistoryList()" title="Sampai Tanggal"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:border-madrasah-600 outline-none text-sm" />
+          </div>
+
+          <div class="lg:col-span-1">
+            <button onclick="resetHistoryFilters()" title="Reset Filter" class="w-full py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">
+              <i class="fa-solid fa-rotate-left"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Meetings Grid / List -->
+      <div id="history-list-container" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Kartu rapat dirender di sini -->
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: MONITORING TINDAK LANJUT ==================== -->
+    <section id="tab-tasks" class="tab-content hidden space-y-6">
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80">
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-100">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900">Monitoring Tugas & Tindak Lanjut Rapat</h2>
+            <p class="text-xs text-slate-500">Pantau dan perbarui progres pelaksanaan keputusan rapat oleh penanggung jawab.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="task-filter-status" onchange="renderAllTasksTable()" class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white outline-none focus:border-madrasah-600">
+              <option value="">Semua Status</option>
+              <option value="Belum Dikerjakan">Belum Dikerjakan</option>
+              <option value="Proses">Proses</option>
+              <option value="Selesai">Selesai</option>
+            </select>
+            <input type="text" id="task-filter-pic" oninput="renderAllTasksTable()" placeholder="Filter Penanggung Jawab..." class="px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-madrasah-600" />
+          </div>
+        </div>
+
+        <div class="overflow-x-auto mt-4 border border-slate-200 rounded-xl">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-madrasah-900 text-white text-xs uppercase">
+                <th class="py-3 px-4 w-12 text-center">No</th>
+                <th class="py-3 px-4">Uraian Tugas / Tindak Lanjut</th>
+                <th class="py-3 px-4">Asal Rapat</th>
+                <th class="py-3 px-4">Penanggung Jawab</th>
+                <th class="py-3 px-4 w-36">Batas Waktu</th>
+                <th class="py-3 px-4 w-48">Status Progres</th>
+              </tr>
+            </thead>
+            <tbody id="all-tasks-tbody" class="divide-y divide-slate-200 text-sm">
+              <!-- Baris semua tindak lanjut -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: PENGATURAN MADRASAH ==================== -->
+    <section id="tab-settings" class="tab-content hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Kolom Kiri: Identitas Madrasah & Format Kop Surat (7 Cols) -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80">
+            <h3 class="text-base font-extrabold text-madrasah-800 border-b border-slate-100 pb-3 mb-4 flex items-center gap-2">
+              <i class="fa-solid fa-school text-gold-600"></i> Identitas Madrasah & Kop Surat Resmi
+            </h3>
+
+            <form id="settings-identity-form" onsubmit="handleSaveSettings(event)" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Instansi Tingkat 1 (Kop Atas)</label>
+                  <input type="text" id="set-ministry" required
+                    class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:border-madrasah-600 outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Instansi Tingkat 2 (Kankemenag)</label>
+                  <input type="text" id="set-office" required
+                    class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:border-madrasah-600 outline-none" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="sm:col-span-2">
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Nama Madrasah</label>
+                  <input type="text" id="set-school-name" required
+                    class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-semibold focus:border-madrasah-600 outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Tahun Pelajaran</label>
+                  <input type="text" id="set-academic-year" required placeholder="2026/2027"
+                    class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:border-madrasah-600 outline-none" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Alamat Lengkap & Kontak Madrasah (Kop Bawah)</label>
+                <input type="text" id="set-address" required
+                  class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:border-madrasah-600 outline-none" />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Nama Kepala Madrasah (Tanda Tangan)</label>
+                  <input type="text" id="set-principal-name" required
+                    class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:border-madrasah-600 outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">NIP Kepala Madrasah</label>
+                  <input type="text" id="set-principal-nip" required
+                    class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:border-madrasah-600 outline-none" />
+                </div>
+              </div>
+
+              <!-- Logo Upload -->
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                <div id="settings-logo-preview" class="w-16 h-16 rounded-xl bg-white border border-slate-300 p-1.5 flex items-center justify-center shrink-0">
+                  <!-- Logo preview -->
+                </div>
+                <div class="flex-1 space-y-1.5">
+                  <label class="block text-xs font-bold text-slate-700">Logo Madrasah / Kementerian Agama</label>
+                  <p class="text-[11px] text-slate-500">Unggah gambar PNG/JPG (maks 500KB) atau gunakan logo resmi bawaan.</p>
+                  <div class="flex flex-wrap gap-2 pt-1">
+                    <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-madrasah-700 hover:bg-madrasah-800 text-white text-xs font-semibold transition">
+                      <i class="fa-solid fa-upload mr-1"></i> Unggah Logo Baru
+                      <input type="file" id="logo-file-input" accept="image/*" onchange="handleLogoUpload(event)" class="hidden" />
+                    </label>
+                    <button type="button" onclick="resetDefaultLogo()" class="px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-semibold transition">
+                      Gunakan Logo Bawaan
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Format Cetak Notulen -->
+              <div class="p-4 rounded-xl bg-madrasah-50/60 border border-madrasah-200 space-y-2.5">
+                <p class="text-xs font-extrabold uppercase text-madrasah-800">Opsi Format Cetak Notulen PDF</p>
+                <label class="flex items-center gap-2.5 text-sm text-slate-700 cursor-pointer">
+                  <input type="checkbox" id="opt-print-letterhead" class="w-4 h-4 accent-madrasah-700 rounded" />
+                  <span>Tampilkan Kop Surat Resmi MIN 5 Pesisir Selatan di bagian atas</span>
+                </label>
+                <label class="flex items-center gap-2.5 text-sm text-slate-700 cursor-pointer">
+                  <input type="checkbox" id="opt-print-actions" class="w-4 h-4 accent-madrasah-700 rounded" />
+                  <span>Sertakan Tabel Daftar Tugas / Tindak Lanjut pada dokumen cetak</span>
+                </label>
+                <label class="flex items-center gap-2.5 text-sm text-slate-700 cursor-pointer">
+                  <input type="checkbox" id="opt-print-attendance" class="w-4 h-4 accent-madrasah-700 rounded" />
+                  <span>Sertakan Lampiran Daftar Hadir Peserta Rapat</span>
+                </label>
+              </div>
+
+              <div class="pt-2 flex justify-end">
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-madrasah-700 hover:bg-madrasah-800 text-white font-bold text-sm flex items-center gap-2 shadow-sm transition">
+                  <i class="fa-solid fa-check-circle text-gold-400"></i> Simpan Pengaturan Madrasah
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Backup & Restore Data -->
+          <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80">
+            <h3 class="text-base font-extrabold text-slate-800 border-b border-slate-100 pb-3 mb-3 flex items-center gap-2">
+              <i class="fa-solid fa-database text-madrasah-700"></i> Cadangkan & Pulihkan Data (Backup JSON)
+            </h3>
+            <p class="text-xs text-slate-600 mb-4">
+              Seluruh data otomatis tersimpan secara online (Cloud) dan lokal di browser Anda. Anda juga dapat mengunduh salinan arsip JSON kapan saja.
+            </p>
+            <div class="flex flex-wrap gap-3">
+              <button type="button" onclick="exportBackupJSON()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold flex items-center gap-2 transition">
+                <i class="fa-solid fa-download text-gold-400"></i> Unduh Backup Data (.JSON)
+              </button>
+              <label class="cursor-pointer px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs font-bold flex items-center gap-2 transition">
+                <i class="fa-solid fa-file-import text-madrasah-700"></i> Impor File Backup (.JSON)
+                <input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Kelola Daftar Guru & Jenis Rapat (5 Cols) -->
+        <div class="lg:col-span-5 space-y-6">
+          <!-- Master Daftar Guru & Jabatan -->
+          <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80">
+            <h3 class="text-base font-extrabold text-madrasah-800 border-b border-slate-100 pb-3 mb-4 flex items-center gap-2">
+              <i class="fa-solid fa-chalkboard-user text-gold-600"></i> Daftar Guru, Pegawai & Jabatan
+            </h3>
+
+            <form onsubmit="handleAddStaff(event)" class="space-y-2.5 bg-slate-50 p-3.5 rounded-xl border border-slate-200 mb-4">
+              <input type="text" id="new-staff-name" required placeholder="Nama Lengkap & Gelar (mis: Hj. Siti Aminah, S.Pd.I)"
+                class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:border-madrasah-600 outline-none bg-white" />
+              <div class="grid grid-cols-2 gap-2">
+                <input type="text" id="new-staff-role" required placeholder="Jabatan (mis: Guru Kelas VI)"
+                  class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:border-madrasah-600 outline-none bg-white" />
+                <input type="text" id="new-staff-nip" placeholder="NIP (Opsional)"
+                  class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:border-madrasah-600 outline-none bg-white" />
+              </div>
+              <button type="submit" class="w-full py-2 rounded-lg bg-madrasah-700 hover:bg-madrasah-800 text-white text-xs font-bold transition">
+                <i class="fa-solid fa-user-plus mr-1"></i> Tambah ke Daftar Guru/Pegawai
+              </button>
+            </form>
+
+            <div id="settings-staff-list" class="max-h-72 overflow-y-auto divide-y divide-slate-100 border border-slate-200 rounded-xl">
+              <!-- Daftar guru dirender di sini -->
+            </div>
+          </div>
+
+          <!-- Master Jenis Rapat -->
+          <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80">
+            <h3 class="text-base font-extrabold text-madrasah-800 border-b border-slate-100 pb-3 mb-4 flex items-center gap-2">
+              <i class="fa-solid fa-tags text-gold-600"></i> Kategori Jenis Rapat
+            </h3>
+
+            <form onsubmit="handleAddMeetingType(event)" class="flex gap-2 mb-4">
+              <input type="text" id="new-meeting-type" required placeholder="Tambah jenis rapat baru..."
+                class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs focus:border-madrasah-600 outline-none" />
+              <button type="submit" class="px-3.5 py-2 rounded-xl bg-madrasah-700 hover:bg-madrasah-800 text-white text-xs font-bold shrink-0 transition">
+                Tambah
+              </button>
+            </form>
+
+            <div id="settings-types-list" class="flex flex-wrap gap-2">
+              <!-- Tag jenis rapat -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="no-print bg-white border-t border-slate-200 py-4 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p class="font-semibold text-slate-700">
+        &copy; 2026 <span id="footer-madrasah-name">MIN 5 Pesisir Selatan</span> — Kementerian Agama Kabupaten Pesisir Selatan
+      </p>
+      <p>Sistem Informasi Agenda, Notulensi & Monitoring Tindak Lanjut Rapat Madrasah</p>
+    </div>
+  </footer>
+
+  <!-- ==================== APPLICATION SCRIPT (MODULE + FIREBASE + LOCAL FALLBACK) ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================================
+    // 1. DEFAULT LOGO SVG & INITIAL DATA KHAS MIN 5 PESISIR SELATAN
+    // =========================================================================
+    const DEFAULT_LOGO_SVG = `
+      <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="emeraldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#065f46"/>
+            <stop offset="100%" stop-color="#047857"/>
+          </linearGradient>
+          <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fbbf24"/>
+            <stop offset="100%" stop-color="#d97706"/>
+          </linearGradient>
+        </defs>
+        <!-- Bingkai Perisai Segi Delapan Islami -->
+        <polygon points="60,4 98,20 116,60 98,100 60,116 22,100 4,60 22,20" fill="url(#emeraldGrad)" stroke="url(#goldGrad)" stroke-width="4"/>
+        <polygon points="60,12 92,26 108,60 92,94 60,108 28,94 12,60 28,26" fill="none" stroke="#fde68a" stroke-width="1.2" stroke-dasharray="3,2"/>
+        <!-- Bintang Lima & Kubah Madrasah -->
+        <polygon points="60,20 63,29 72,29 65,34 67,43 60,38 53,43 55,34 48,29 57,29" fill="#fbbf24"/>
+        <!-- Kitab Terbuka -->
+        <path d="M28,68 Q44,62 60,70 Q76,62 92,68 L92,86 Q76,80 60,88 Q44,80 28,86 Z" fill="#ffffff" stroke="#fbbf24" stroke-width="2"/>
+        <line x1="60" y1="70" x2="60" y2="88" stroke="#065f46" stroke-width="2"/>
+        <!-- Pita Bawah -->
+        <rect x="26" y="91" width="68" height="13" rx="6" fill="url(#goldGrad)"/>
+        <text x="60" y="100.5" font-family="Arial, sans-serif" font-size="8.5" font-weight="bold" fill="#064e3b" text-anchor="middle">MIN 5 PESSEL</text>
+      </svg>
+    `;
+
+    const DEFAULT_SETTINGS = {
+      ministry: "KEMENTERIAN AGAMA REPUBLIK INDONESIA",
+      office: "KANTOR KEMENTERIAN AGAMA KABUPATEN PESISIR SELATAN",
+      schoolName: "MADRASAH IBTIDAIYAH NEGERI 5 PESISIR SELATAN",
+      shortName: "MIN 5 Pesisir Selatan",
+      address: "Jl. Raya Koto Berapak, Kec. Bayang, Kab. Pesisir Selatan, Sumatera Barat 25652",
+      academicYear: "2026/2027",
+      principalName: "H. Ahmad Fauzi, S.Ag., M.Pd.",
+      principalNip: "197408122000031004",
+      customLogoBase64: "",
+      printLetterhead: true,
+      printActions: true,
+      printAttendance: true,
+      meetingTypes: [
+        "Rapat Dinas Bulanan",
+        "Rapat Dewan Guru",
+        "Rapat Koordinasi Kurikulum",
+        "Rapat Kenaikan Kelas & Kelulusan",
+        "Rapat Komite Madrasah",
+        "Rapat Persiapan KSM / Lomba",
+        "Rapat Evaluasi Program Madrasah"
+      ],
+      staffList: [
+        { id: "stf-1", name: "H. Ahmad Fauzi, S.Ag., M.Pd.", role: "Kepala Madrasah", nip: "197408122000031004" },
+        { id: "stf-2", name: "Dra. Hj. Yusnidar", role: "Wakamad Bidang Kurikulum", nip: "197605142005012003" },
+        { id: "stf-3", name: "Rizki Kurniawan, S.Pd.I", role: "Wakamad Bidang Kesiswaan", nip: "198503212011011008" },
+        { id: "stf-4", name: "Siti Rahmah, S.Pd.", role: "Guru Kelas VI / Koord. Literasi", nip: "198811092014032005" },
+        { id: "stf-5", name: "M. Hendra Saputra, S.Pd.", role: "Guru Kelas V / Pembina Pramuka", nip: "199004172019031011" },
+        { id: "stf-6", name: "Novianti, S.Pd.I", role: "Guru PAI & Bahasa Arab", nip: "198707252015032002" },
+        { id: "stf-7", name: "Fadli Rahman, S.Kom", role: "Kepala Urusan Tata Usaha / Operator", nip: "199202102020121006" }
+      ]
+    };
+
+    const SAMPLE_MEETINGS = [
+      {
+        id: "mtg-sample-1",
+        number: "B-084/Mi.03.01.05/PP.00.4/11/2026",
+        title: "Rapat Dewan Guru Persiapan Asesmen Sumatif Akhir Semester (ASAS) Ganjil",
+        type: "Rapat Dewan Guru",
+        date: "2026-11-24",
+        timeStart: "08:30",
+        timeEnd: "11:30 WIB",
+        location: "Ruang Majelis Guru MIN 5 Pesisir Selatan",
+        leader: "H. Ahmad Fauzi, S.Ag., M.Pd.",
+        secretary: "Dra. Hj. Yusnidar",
+        participants: [
+          { name: "H. Ahmad Fauzi, S.Ag., M.Pd.", role: "Kepala Madrasah", status: "Hadir" },
+          { name: "Dra. Hj. Yusnidar", role: "Wakamad Bidang Kurikulum", status: "Hadir" },
+          { name: "Rizki Kurniawan, S.Pd.I", role: "Wakamad Bidang Kesiswaan", status: "Hadir" },
+          { name: "Siti Rahmah, S.Pd.", role: "Guru Kelas VI / Koord. Literasi", status: "Hadir" },
+          { name: "M. Hendra Saputra, S.Pd.", role: "Guru Kelas V / Pembina Pramuka", status: "Hadir" },
+          { name: "Novianti, S.Pd.I", role: "Guru PAI & Bahasa Arab", status: "Hadir" },
+          { name: "Fadli Rahman, S.Kom", role: "Kepala Urusan Tata Usaha / Operator", status: "Hadir" }
+        ],
+        discussion: "1. Rapat dibuka oleh Kepala Madrasah MIN 5 Pesisir Selatan dengan membaca Ummul Qur'an.\n2. Kepala Madrasah menekankan pentingnya integritas, ketertiban administrasi soal, dan kenyamanan ruang ujian bagi seluruh peserta didik.\n3. Wakamad Kurikulum memaparkan jadwal pelaksanaan ASAS Ganjil Tahun Pelajaran 2026/2027 serta standar penyusunan kisi-kisi soal berbasis literasi dan numerasi.\n4. Guru kelas dan guru mata pelajaran mengusulkan agar jadwal pengawas silang antar kelas diterapkan untuk meningkatkan objektivitas.",
+        decisions: "1. Pelaksanaan Asesmen Sumatif Akhir Semester (ASAS) Ganjil ditetapkan mulai tanggal 7 s.d. 14 Desember 2026.\n2. Seluruh guru mata pelajaran dan guru kelas wajib mengumpulkan naskah soal beserta kisi-kisi dan kunci jawaban paling lambat tanggal 30 November 2026.\n3. Ditetapkan susunan Panitia ASAS Ganjil dengan Ketua Panitia Dra. Hj. Yusnidar dan Sekretaris Fadli Rahman, S.Kom.\n4. Menerapkan sistem pengawas silang pada seluruh ruang ujian.",
+        actionItems: [
+          {
+            id: "act-101",
+            task: "Mengumpulkan naskah soal, kisi-kisi, dan rubrik penilaian ASAS Ganjil ke bagian Kurikulum",
+            pic: "Siti Rahmah, S.Pd.",
+            deadline: "2026-11-30",
+            status: "Selesai"
+          },
+          {
+            id: "act-102",
+            task: "Mencetak kartu peserta ujian, jadwal pengawas silang, dan menempel nomor meja di setiap ruang kelas",
+            pic: "Fadli Rahman, S.Kom",
+            deadline: "2026-12-05",
+            status: "Proses"
+          }
+        ],
+        updatedAt: "2026-11-24T11:45:00Z"
+      },
+      {
+        id: "mtg-sample-2",
+        number: "B-091/Mi.03.01.05/HM.01/12/2026",
+        title: "Rapat Koordinasi Persiapan Peringatan Hari Amal Bakti (HAB) Kementerian Agama ke-81",
+        type: "Rapat Persiapan KSM / Lomba",
+        date: "2026-12-10",
+        timeStart: "09:00",
+        timeEnd: "11:45 WIB",
+        location: "Ruang Majelis Guru MIN 5 Pesisir Selatan",
+        leader: "H. Ahmad Fauzi, S.Ag., M.Pd.",
+        secretary: "Rizki Kurniawan, S.Pd.I",
+        participants: [
+          { name: "H. Ahmad Fauzi, S.Ag., M.Pd.", role: "Kepala Madrasah", status: "Hadir" },
+          { name: "Dra. Hj. Yusnidar", role: "Wakamad Bidang Kurikulum", status: "Hadir" },
+          { name: "Rizki Kurniawan, S.Pd.I", role: "Wakamad Bidang Kesiswaan", status: "Hadir" },
+          { name: "Siti Rahmah, S.Pd.", role: "Guru Kelas VI / Koord. Literasi", status: "Hadir" },
+          { name: "M. Hendra Saputra, S.Pd.", role: "Guru Kelas V / Pembina Pramuka", status: "Hadir" },
+          { name: "Novianti, S.Pd.I", role: "Guru PAI & Bahasa Arab", status: "Izin" },
+          { name: "Fadli Rahman, S.Kom", role: "Kepala Urusan Tata Usaha / Operator", status: "Hadir" }
+        ],
+        discussion: "1. Pimpinan rapat menyampaikan surat edaran dari Kantor Kementerian Agama Kabupaten Pesisir Selatan terkait rangkaian lomba dan upacara HAB Kemenag ke-81.\n2. Wakamad Kesiswaan memetakan cabang lomba yang akan diikuti oleh siswa dan majelis guru MIN 5 Pesisir Selatan (MSQ, Tahfidz, Solo Song Islami, dan Voli Guru).\n3. Pembahasan jadwal latihan intensif bagi peserta didik tanpa mengganggu jam efektif pengolahan nilai rapor.",
+        decisions: "1. MIN 5 Pesisir Selatan berpartisipasi aktif pada seluruh cabang lomba tingkat Kankemenag Kabupaten Pesisir Selatan.\n2. Latihan peserta didik dilaksanakan setiap hari pukul 13.30 - 15.00 WIB di aula madrasah.\n3. Pembina lomba bertanggung jawab menyiapkan mental, hafalan, dan perlengkapan peserta.",
+        actionItems: [
+          {
+            id: "act-201",
+            task: "Mendaftarkan nama-nama peserta lomba siswa dan kontingen guru ke panitia Kankemenag Pesisir Selatan",
+            pic: "Rizki Kurniawan, S.Pd.I",
+            deadline: "2026-12-18",
+            status: "Proses"
+          },
+          {
+            id: "act-202",
+            task: "Melatih tim Musabaqah Syarhil Qur'an (MSQ) dan Tahfidz Juz 30 perwakilan madrasah",
+            pic: "Novianti, S.Pd.I",
+            deadline: "2026-12-28",
+            status: "Belum Dikerjakan"
+          }
+        ],
+        updatedAt: "2026-12-10T12:00:00Z"
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & STORAGE ENGINE (FIREBASE CLOUD + LOCAL FALLBACK)
+    // =========================================================================
+    const STORAGE_KEYS = {
+      SETTINGS: "min5pessel_notulen_settings_v1",
+      MEETINGS: "min5pessel_notulen_meetings_v1"
+    };
+
+    let appState = {
+      settings: JSON.parse(JSON.stringify(DEFAULT_SETTINGS)),
+      meetings: [],
+      formParticipants: [],
+      formActionItems: [],
+      currentPreviewMeetingId: null,
+      firebaseReady: false,
+      user: null,
+      db: null,
+      appId: typeof __app_id !== "undefined" ? __app_id : "min5-pesisir-selatan-notulen"
+    };
+
+    // Muat data awal dari localStorage terlebih dahulu agar UI langsung instan
+    function loadFromLocalStorage() {
+      try {
+        const savedSettings = localStorage.getItem(STORAGE_KEYS.SETTINGS);
+        if (savedSettings) {
+          appState.settings = { ...DEFAULT_SETTINGS, ...JSON.parse(savedSettings) };
+        }
+        const savedMeetings = localStorage.getItem(STORAGE_KEYS.MEETINGS);
+        if (savedMeetings) {
+          appState.meetings = JSON.parse(savedMeetings);
+        } else {
+          appState.meetings = JSON.parse(JSON.stringify(SAMPLE_MEETINGS));
+          saveToLocalStorage();
+        }
+      } catch (err) {
+        console.error("Gagal membaca localStorage:", err);
+        appState.meetings = JSON.parse(JSON.stringify(SAMPLE_MEETINGS));
+      }
+    }
+
+    function saveToLocalStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(appState.settings));
+        localStorage.setItem(STORAGE_KEYS.MEETINGS, JSON.stringify(appState.meetings));
+      } catch (err) {
+        console.error("Gagal menyimpan ke localStorage:", err);
+      }
+    }
+
+    // Inisialisasi Firebase Firestore (jika konfigurasi tersedia)
+    async function initCloudDatabase() {
+      const badgeText = document.getElementById("sync-status-text");
+      try {
+        if (typeof __firebase_config === "undefined" || !__firebase_config) {
+          badgeText.textContent = "Penyimpanan Lokal Aktif";
+          return;
+        }
+
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        appState.db = db;
+
+        // RULE 3: Auth sebelum query
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        onAuthStateChanged(auth, (user) => {
+          if (!user) return;
+          appState.user = user;
+          appState.firebaseReady = true;
+          badgeText.textContent = "Tersinkronisasi Cloud";
+
+          // Listen Settings Document (RULE 1: Strict Path)
+          const settingsDocRef = doc(db, "artifacts", appState.appId, "public", "data", "madrasah_settings", "config");
+          onSnapshot(settingsDocRef, (snap) => {
+            if (snap.exists()) {
+              appState.settings = { ...DEFAULT_SETTINGS, ...snap.data() };
+              saveToLocalStorage();
+              refreshAllUI();
+            } else {
+              // Seed pengaturan awal ke Cloud
+              setDoc(settingsDocRef, appState.settings).catch((e) => console.warn("Seed settings:", e));
+            }
+          }, (error) => {
+            console.warn("Firestore settings listener warning:", error);
+          });
+
+          // Listen Meetings Collection (RULE 1 & RULE 2: Simple collection query)
+          const meetingsColRef = collection(db, "artifacts", appState.appId, "public", "data", "madrasah_meetings");
+          onSnapshot(meetingsColRef, (snapshot) => {
+            if (!snapshot.empty) {
+              const cloudMeetings = [];
+              snapshot.forEach((docItem) => {
+                cloudMeetings.push({ id: docItem.id, ...docItem.data() });
+              });
+              // Sort di memori JavaScript (terbaru di atas)
+              cloudMeetings.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+              appState.meetings = cloudMeetings;
+              saveToLocalStorage();
+              refreshAllUI();
+            } else if (appState.meetings.length > 0) {
+              // Seed sample meetings ke Cloud jika masih kosong
+              appState.meetings.forEach((m) => {
+                const mRef = doc(db, "artifacts", appState.appId, "public", "data", "madrasah_meetings", m.id);
+                setDoc(mRef, m).catch((e) => console.warn("Seed meeting:", e));
+              });
+            }
+          }, (error) => {
+            console.warn("Firestore meetings listener warning:", error);
+          });
+        });
+      } catch (err) {
+        console.warn("Fallback ke penyimpanan lokal:", err);
+        badgeText.textContent = "Mode Offline / Lokal";
+      }
+    }
+
+    async function persistMeetingToCloud(meetingObj) {
+      saveToLocalStorage();
+      if (appState.firebaseReady && appState.db && appState.user) {
+        try {
+          const mRef = doc(appState.db, "artifacts", appState.appId, "public", "data", "madrasah_meetings", meetingObj.id);
+          await setDoc(mRef, meetingObj);
+        } catch (err) {
+          console.error("Gagal simpan rapat ke Cloud:", err);
+        }
+      }
+    }
+
+    async function removeMeetingFromCloud(meetingId) {
+      saveToLocalStorage();
+      if (appState.firebaseReady && appState.db && appState.user) {
+        try {
+          const mRef = doc(appState.db, "artifacts", appState.appId, "public", "data", "madrasah_meetings", meetingId);
+          await deleteDoc(mRef);
+        } catch (err) {
+          console.error("Gagal hapus rapat di Cloud:", err);
+        }
+      }
+    }
+
+    async function persistSettingsToCloud() {
+      saveToLocalStorage();
+      if (appState.firebaseReady && appState.db && appState.user) {
+        try {
+          const sRef = doc(appState.db, "artifacts", appState.appId, "public", "data", "madrasah_settings", "config");
+          await setDoc(sRef, appState.settings);
+        } catch (err) {
+          console.error("Gagal simpan pengaturan ke Cloud:", err);
+        }
+      }
+    }
+
+    // =========================================================================
+    // 3. HELPER UTILITIES (FORMAT TANGGAL INDONESIA, TOAST, CONFIRM MODAL)
+    // =========================================================================
+    function formatTanggalIndonesia(dateStr) {
+      if (!dateStr) return "-";
+      const bulan = [
+        "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+        "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+      ];
+      const hari = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+      const parts = dateStr.split("-");
+      if (parts.length !== 3) return dateStr;
+      const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      if (isNaN(d.getTime())) return dateStr;
+      return `${hari[d.getDay()]}, ${Number(parts[2])} ${bulan[d.getMonth()]} ${parts[0]}`;
+    }
+
+    function formatTanggalTanpaHari(dateStr) {
+      if (!dateStr) return "-";
+      const bulan = [
+        "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+        "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+      ];
+      const parts = dateStr.split("-");
+      if (parts.length !== 3) return dateStr;
+      const monthIdx = Number(parts[1]) - 1;
+      return `${Number(parts[2])} ${bulan[monthIdx] || parts[1]} ${parts[0]}`;
+    }
+
+    function escapeHTML(str) {
+      if (str === null || str === undefined) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function getLogoHTML(className = "w-full h-full object-contain") {
+      if (appState.settings.customLogoBase64) {
+        return `<img src="${appState.settings.customLogoBase64}" alt="Logo Madrasah" class="${className}" />`;
+      }
+      return DEFAULT_LOGO_SVG;
+    }
+
+    window.showToast = function (message, type = "success") {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      const colors = {
+        success: "bg-madrasah-900 text-white border-l-4 border-gold-400",
+        error: "bg-rose-700 text-white border-l-4 border-rose-300",
+        info: "bg-slate-800 text-white border-l-4 border-sky-400"
+      };
+      const icons = {
+        success: "fa-circle-check text-gold-400",
+        error: "fa-circle-exclamation text-rose-200",
+        info: "fa-circle-info text-sky-300"
+      };
+      toast.className = `pointer-events-auto p-3.5 rounded-xl shadow-xl flex items-center gap-3 text-sm font-medium transform transition-all duration-300 translate-y-2 opacity-0 ${colors[type] || colors.success}`;
+      toast.innerHTML = `
+        <i class="fa-solid ${icons[type] || icons.success} text-base shrink-0"></i>
+        <span class="flex-1">${escapeHTML(message)}</span>
+      `;
+      container.appendChild(toast);
+      requestAnimationFrame(() => {
+        toast.classList.remove("translate-y-2", "opacity-0");
+      });
+      setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-2");
+        setTimeout(() => toast.remove(), 300);
+      }, 3400);
+    };
+
+    function showConfirmDialog(title, message, onConfirm) {
+      const modal = document.getElementById("confirm-modal");
+      document.getElementById("confirm-title").textContent = title;
+      document.getElementById("confirm-message").textContent = message;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+
+      const okBtn = document.getElementById("confirm-ok-btn");
+      const cancelBtn = document.getElementById("confirm-cancel-btn");
+
+      const cleanup = () => {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+        okBtn.onclick = null;
+        cancelBtn.onclick = null;
+      };
+
+      cancelBtn.onclick = cleanup;
+      okBtn.onclick = () => {
+        cleanup();
+        onConfirm();
+      };
+    }
+
+    // =========================================================================
+    // 4. NAVIGATION TABS
+    // =========================================================================
+    window.switchTab = function (tabName) {
+      document.querySelectorAll(".tab-content").forEach((el) => el.classList.add("hidden"));
+      const target = document.getElementById(`tab-${tabName}`);
+      if (target) target.classList.remove("hidden");
+
+      document.querySelectorAll(".nav-tab").forEach((btn) => {
+        if (btn.dataset.tab === tabName) {
+          btn.classList.add("bg-white", "text-madrasah-900", "shadow-sm");
+          btn.classList.remove("text-madrasah-100", "hover:bg-white/10");
+        } else {
+          btn.classList.remove("bg-white", "text-madrasah-900", "shadow-sm");
+          btn.classList.add("text-madrasah-100", "hover:bg-white/10");
+        }
+      });
+
+      if (tabName === "dashboard") renderDashboard();
+      if (tabName === "history") renderHistoryList();
+      if (tabName === "tasks") renderAllTasksTable();
+      if (tabName === "settings") renderSettingsPage();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    // =========================================================================
+    // 5. DASHBOARD RENDERING
+    // =========================================================================
+    function renderDashboard() {
+      const meetings = appState.meetings || [];
+      const now = new Date();
+      const currentMonthPrefix = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+
+      let monthCount = 0;
+      let doneTasks = 0;
+      let pendingTasks = 0;
+      const allUrgentTasks = [];
+
+      meetings.forEach((m) => {
+        if ((m.date || "").startsWith(currentMonthPrefix)) {
+          monthCount++;
+        }
+        (m.actionItems || []).forEach((act) => {
+          if (act.status === "Selesai") {
+            doneTasks++;
+          } else {
+            pendingTasks++;
+            allUrgentTasks.push({
+              ...act,
+              meetingId: m.id,
+              meetingTitle: m.title,
+              meetingDate: m.date
+            });
+          }
+        });
+      });
+
+      document.getElementById("stat-total-meetings").textContent = meetings.length;
+      document.getElementById("stat-month-meetings").textContent = monthCount;
+      document.getElementById("stat-tasks-done").textContent = doneTasks;
+      document.getElementById("stat-tasks-pending").textContent = pendingTasks;
+      document.getElementById("badge-total-meetings").textContent = meetings.length;
+      document.getElementById("badge-pending-tasks").textContent = pendingTasks;
+
+      // Render 4 Rapat Terbaru
+      const recentContainer = document.getElementById("dash-recent-meetings");
+      const sortedMeetings = [...meetings].sort((a, b) => (b.date || "").localeCompare(a.date || "")).slice(0, 4);
+
+      if (sortedMeetings.length === 0) {
+        recentContainer.innerHTML = `
+          <div class="text-center py-8 text-slate-400">
+            <i class="fa-regular fa-folder-open text-3xl mb-2"></i>
+            <p class="text-sm">Belum ada agenda rapat tersimpan.</p>
+          </div>`;
+      } else {
+        recentContainer.innerHTML = sortedMeetings.map((m) => {
+          const hadirCount = (m.participants || []).filter((p) => p.status === "Hadir").length;
+          return `
+            <div class="p-3.5 rounded-xl border border-slate-200/90 hover:border-madrasah-400 bg-slate-50/50 hover:bg-white transition flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="space-y-1">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-madrasah-100 text-madrasah-800">${escapeHTML(m.type)}</span>
+                  <span class="text-xs text-slate-500"><i class="fa-regular fa-calendar mr-1"></i>${formatTanggalIndonesia(m.date)}</span>
+                </div>
+                <h4 class="font-bold text-sm text-slate-900 line-clamp-1">${escapeHTML(m.title)}</h4>
+                <p class="text-xs text-slate-500">
+                  Pimpinan: <span class="font-medium text-slate-700">${escapeHTML(m.leader)}</span> • ${hadirCount} Peserta Hadir
+                </p>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button onclick="openPreviewModal('${m.id}')" class="px-3 py-1.5 rounded-lg bg-madrasah-700 hover:bg-madrasah-800 text-white text-xs font-semibold flex items-center gap-1.5 transition" title="Pratinjau & Cetak PDF">
+                  <i class="fa-solid fa-print"></i> Notulen
+                </button>
+                <button onclick="editMeeting('${m.id}')" class="p-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs transition" title="Edit">
+                  <i class="fa-solid fa-pen"></i>
+                </button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // Render Tugas Tindak Lanjut Prioritas
+      const priorityContainer = document.getElementById("dash-priority-tasks");
+      allUrgentTasks.sort((a, b) => (a.deadline || "9999").localeCompare(b.deadline || "9999"));
+      const topTasks = allUrgentTasks.slice(0, 4);
+
+      if (topTasks.length === 0) {
+        priorityContainer.innerHTML = `
+          <div class="text-center py-8 text-emerald-600">
+            <i class="fa-solid fa-circle-check text-3xl mb-2"></i>
+            <p class="text-sm font-semibold">Alhamdulillah, seluruh tindak lanjut rapat telah selesai!</p>
+          </div>`;
+      } else {
+        priorityContainer.innerHTML = topTasks.map((t) => {
+          const isProses = t.status === "Proses";
+          const badgeClass = isProses
+            ? "bg-amber-100 text-amber-800 border-amber-200"
+            : "bg-rose-100 text-rose-800 border-rose-200";
+          return `
+            <div class="p-3.5 rounded-xl border border-slate-200 bg-white space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <p class="text-xs font-bold text-slate-800 leading-snug">${escapeHTML(t.task)}</p>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border shrink-0 ${badgeClass}">
+                  ${escapeHTML(t.status)}
+                </span>
+              </div>
+              <div class="flex items-center justify-between text-[11px] text-slate-500 pt-1 border-t border-slate-100">
+                <span><i class="fa-solid fa-user-tie text-madrasah-700 mr-1"></i>${escapeHTML(t.pic)}</span>
+                <span class="font-semibold text-slate-700"><i class="fa-regular fa-clock text-amber-600 mr-1"></i>${formatTanggalTanpaHari(t.deadline)}</span>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+    }
+
+    // =========================================================================
+    // 6. FORM INPUT & EDIT RAPAT / NOTULEN
+    // =========================================================================
+    window.openNewMeetingForm = function () {
+      resetMeetingForm();
+      switchTab("form");
+    };
+
+    window.resetMeetingForm = function () {
+      document.getElementById("meeting-form").reset();
+      document.getElementById("meeting-id").value = "";
+      document.getElementById("form-page-title").textContent = "Buat Agenda & Notulen Rapat Baru";
+      document.getElementById("nav-form-label").textContent = "Input Rapat & Notulen";
+
+      // Default tanggal hari ini & tempat default
+      const today = new Date().toISOString().split("T")[0];
+      document.getElementById("meeting-date").value = today;
+      document.getElementById("meeting-time-start").value = "08:30";
+      document.getElementById("meeting-time-end").value = "11:30 WIB";
+      document.getElementById("meeting-location").value = `Ruang Majelis Guru ${appState.settings.shortName || "MIN 5 Pesisir Selatan"}`;
+      document.getElementById("meeting-leader").value = appState.settings.principalName || "";
+
+      populateFormSelects();
+      appState.formParticipants = [];
+      appState.formActionItems = [
+        { id: "act-" + Date.now(), task: "", pic: "", deadline: today, status: "Belum Dikerjakan" }
+      ];
+      renderFormParticipants();
+      renderFormActionItems();
+    };
+
+    function populateFormSelects() {
+      const typeSelect = document.getElementById("meeting-type");
+      typeSelect.innerHTML = (appState.settings.meetingTypes || []).map((t) =>
+        `<option value="${escapeHTML(t)}">${escapeHTML(t)}</option>`
+      ).join("");
+
+      const datalist = document.getElementById("staff-datalist");
+      datalist.innerHTML = (appState.settings.staffList || []).map((s) =>
+        `<option value="${escapeHTML(s.name)}">${escapeHTML(s.role)}</option>`
+      ).join("");
+    }
+
+    function renderFormParticipants() {
+      // Render Quick Pills
+      const pillsContainer = document.getElementById("staff-quick-pills");
+      const selectedNames = new Set(appState.formParticipants.map((p) => p.name));
+
+      pillsContainer.innerHTML = (appState.settings.staffList || []).map((st) => {
+        const isSelected = selectedNames.has(st.name);
+        return `
+          <button type="button" onclick="toggleStaffParticipant('${st.id}')"
+            class="px-3 py-1.5 rounded-full text-xs font-semibold border transition flex items-center gap-1.5 ${
+              isSelected
+                ? "bg-madrasah-700 text-white border-madrasah-700 shadow-sm"
+                : "bg-white text-slate-700 border-slate-300 hover:border-madrasah-500"
+            }">
+            <i class="fa-solid ${isSelected ? "fa-check-circle text-gold-400" : "fa-plus text-slate-400"}"></i>
+            <span>${escapeHTML(st.name)}</span>
+          </button>
+        `;
+      }).join("");
+
+      // Render Participants Table
+      const tbody = document.getElementById("participants-tbody");
+      document.getElementById("participant-count-badge").textContent = appState.formParticipants.length;
+
+      if (appState.formParticipants.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="5" class="py-6 text-center text-xs text-slate-400">
+              Belum ada peserta dipilih. Klik nama guru di atas atau klik "Tambah Peserta Manual".
+            </td>
+          </tr>`;
+        return;
+      }
+
+      tbody.innerHTML = appState.formParticipants.map((p, idx) => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 text-center text-xs font-bold text-slate-500">${idx + 1}</td>
+          <td class="py-2 px-3">
+            <input type="text" value="${escapeHTML(p.name)}" onchange="updateParticipantField(${idx}, 'name', this.value)"
+              placeholder="Nama peserta..." class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-medium" />
+          </td>
+          <td class="py-2 px-3">
+            <input type="text" value="${escapeHTML(p.role)}" onchange="updateParticipantField(${idx}, 'role', this.value)"
+              placeholder="Jabatan..." class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs" />
+          </td>
+          <td class="py-2 px-3">
+            <select onchange="updateParticipantField(${idx}, 'status', this.value)"
+              class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold bg-white">
+              <option value="Hadir" ${p.status === "Hadir" ? "selected" : ""}>Hadir</option>
+              <option value="Izin" ${p.status === "Izin" ? "selected" : ""}>Izin</option>
+              <option value="Tidak Hadir" ${p.status === "Tidak Hadir" ? "selected" : ""}>Tidak Hadir</option>
+            </select>
+          </td>
+          <td class="py-2 px-3 text-center">
+            <button type="button" onclick="removeParticipantRow(${idx})" class="text-rose-600 hover:text-rose-800 p-1" title="Hapus Peserta">
+              <i class="fa-solid fa-trash-can"></i>
+            </button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    window.toggleStaffParticipant = function (staffId) {
+      const staff = (appState.settings.staffList || []).find((s) => s.id === staffId);
+      if (!staff) return;
+      const existingIdx = appState.formParticipants.findIndex((p) => p.name === staff.name);
+      if (existingIdx >= 0) {
+        appState.formParticipants.splice(existingIdx, 1);
+      } else {
+        appState.formParticipants.push({ name: staff.name, role: staff.role, status: "Hadir" });
+      }
+      renderFormParticipants();
+    };
+
+    window.selectAllStaffParticipants = function () {
+      const existingNames = new Set(appState.formParticipants.map((p) => p.name));
+      (appState.settings.staffList || []).forEach((st) => {
+        if (!existingNames.has(st.name)) {
+          appState.formParticipants.push({ name: st.name, role: st.role, status: "Hadir" });
+        }
+      });
+      renderFormParticipants();
+      showToast("Seluruh guru & pegawai MIN 5 Pesisir Selatan ditambahkan.", "info");
+    };
+
+    window.addManualParticipantRow = function () {
+      appState.formParticipants.push({ name: "", role: "Tamu / Komite Madrasah", status: "Hadir" });
+      renderFormParticipants();
+    };
+
+    window.updateParticipantField = function (idx, field, val) {
+      if (appState.formParticipants[idx]) {
+        appState.formParticipants[idx][field] = val;
+        if (field === "name") renderFormParticipants();
+      }
+    };
+
+    window.removeParticipantRow = function (idx) {
+      appState.formParticipants.splice(idx, 1);
+      renderFormParticipants();
+    };
+
+    // Action Items in Form
+    function renderFormActionItems() {
+      const tbody = document.getElementById("action-items-tbody");
+      if (appState.formActionItems.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="py-5 text-center text-xs text-slate-400">
+              Belum ada tugas tindak lanjut. Klik "+ Tambah Tugas Tindak Lanjut" di atas.
+            </td>
+          </tr>`;
+        return;
+      }
+
+      tbody.innerHTML = appState.formActionItems.map((item, idx) => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 text-center text-xs font-bold text-slate-500">${idx + 1}</td>
+          <td class="py-2 px-3">
+            <input type="text" value="${escapeHTML(item.task)}" onchange="updateActionItemField(${idx}, 'task', this.value)"
+              placeholder="Deskripsi tugas / tindak lanjut..." class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs" />
+          </td>
+          <td class="py-2 px-3">
+            <input type="text" list="staff-datalist" value="${escapeHTML(item.pic)}" onchange="updateActionItemField(${idx}, 'pic', this.value)"
+              placeholder="Penanggung jawab..." class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs" />
+          </td>
+          <td class="py-2 px-3">
+            <input type="date" value="${escapeHTML(item.deadline)}" onchange="updateActionItemField(${idx}, 'deadline', this.value)"
+              class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs" />
+          </td>
+          <td class="py-2 px-3">
+            <select onchange="updateActionItemField(${idx}, 'status', this.value)"
+              class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold bg-white">
+              <option value="Belum Dikerjakan" ${item.status === "Belum Dikerjakan" ? "selected" : ""}>Belum Dikerjakan</option>
+              <option value="Proses" ${item.status === "Proses" ? "selected" : ""}>Proses</option>
+              <option value="Selesai" ${item.status === "Selesai" ? "selected" : ""}>Selesai</option>
+            </select>
+          </td>
+          <td class="py-2 px-3 text-center">
+            <button type="button" onclick="removeActionItemRow(${idx})" class="text-rose-600 hover:text-rose-800 p-1">
+              <i class="fa-solid fa-trash-can"></i>
+            </button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    window.addActionItemRow = function () {
+      const defaultDeadline = document.getElementById("meeting-date").value || new Date().toISOString().split("T")[0];
+      appState.formActionItems.push({
+        id: "act-" + Date.now() + "-" + Math.floor(Math.random() * 1000),
+        task: "",
+        pic: "",
+        deadline: defaultDeadline,
+        status: "Belum Dikerjakan"
+      });
+      renderFormActionItems();
+    };
+
+    window.updateActionItemField = function (idx, field, val) {
+      if (appState.formActionItems[idx]) {
+        appState.formActionItems[idx][field] = val;
+      }
+    };
+
+    window.removeActionItemRow = function (idx) {
+      appState.formActionItems.splice(idx, 1);
+      renderFormActionItems();
+    };
+
+    window.handleSaveMeeting = async function (event) {
+      event.preventDefault();
+      const existingId = document.getElementById("meeting-id").value;
+      const isEdit = Boolean(existingId);
+
+      // Bersihkan peserta kosong & action items kosong
+      const cleanParticipants = appState.formParticipants.filter((p) => p.name && p.name.trim() !== "");
+      const cleanActions = appState.formActionItems
+        .filter((a) => a.task && a.task.trim() !== "")
+        .map((a) => ({
+          ...a,
+          pic: a.pic && a.pic.trim() !== "" ? a.pic.trim() : "Tim Madrasah",
+          status: a.status || "Belum Dikerjakan"
+        }));
+
+      const meetingData = {
+        id: existingId || "mtg-" + Date.now(),
+        number: document.getElementById("meeting-number").value.trim(),
+        title: document.getElementById("meeting-title").value.trim(),
+        type: document.getElementById("meeting-type").value,
+        date: document.getElementById("meeting-date").value,
+        timeStart: document.getElementById("meeting-time-start").value,
+        timeEnd: document.getElementById("meeting-time-end").value.trim() || "Selesai",
+        location: document.getElementById("meeting-location").value.trim(),
+        leader: document.getElementById("meeting-leader").value.trim(),
+        secretary: document.getElementById("meeting-secretary").value.trim(),
+        participants: cleanParticipants,
+        discussion: document.getElementById("meeting-discussion").value.trim(),
+        decisions: document.getElementById("meeting-decisions").value.trim(),
+        actionItems: cleanActions,
+        updatedAt: new Date().toISOString()
+      };
+
+      if (isEdit) {
+        const idx = appState.meetings.findIndex((m) => m.id === existingId);
+        if (idx >= 0) appState.meetings[idx] = meetingData;
+      } else {
+        appState.meetings.unshift(meetingData);
+      }
+
+      await persistMeetingToCloud(meetingData);
+      showToast(isEdit ? "Perubahan notulen rapat berhasil disimpan!" : "Agenda & notulen rapat baru berhasil disimpan!");
+      resetMeetingForm();
+      switchTab("history");
+    };
+
+    window.editMeeting = function (meetingId) {
+      const m = appState.meetings.find((item) => item.id === meetingId);
+      if (!m) return;
+
+      populateFormSelects();
+      document.getElementById("meeting-id").value = m.id;
+      document.getElementById("form-page-title").textContent = "Edit Agenda & Notulen Rapat";
+      document.getElementById("nav-form-label").textContent = "Edit Notulen Rapat";
+
+      document.getElementById("meeting-title").value = m.title || "";
+      document.getElementById("meeting-type").value = m.type || "";
+      document.getElementById("meeting-number").value = m.number || "";
+      document.getElementById("meeting-date").value = m.date || "";
+      document.getElementById("meeting-time-start").value = m.timeStart || "08:30";
+      document.getElementById("meeting-time-end").value = m.timeEnd || "Selesai";
+      document.getElementById("meeting-location").value = m.location || "";
+      document.getElementById("meeting-leader").value = m.leader || "";
+      document.getElementById("meeting-secretary").value = m.secretary || "";
+      document.getElementById("meeting-discussion").value = m.discussion || "";
+      document.getElementById("meeting-decisions").value = m.decisions || "";
+
+      appState.formParticipants = JSON.parse(JSON.stringify(m.participants || []));
+      appState.formActionItems = JSON.parse(JSON.stringify(m.actionItems || []));
+
+      renderFormParticipants();
+      renderFormActionItems();
+      switchTab("form");
+    };
+
+    window.deleteMeeting = function (meetingId) {
+      showConfirmDialog(
+        "Hapus Agenda & Notulen Rapat?",
+        "Data notulen beserta daftar tindak lanjut di dalamnya akan dihapus secara permanen.",
+        async () => {
+          appState.meetings = appState.meetings.filter((m) => m.id !== meetingId);
+          await removeMeetingFromCloud(meetingId);
+          refreshAllUI();
+          showToast("Agenda rapat telah dihapus.", "info");
+        }
+      );
+    };
+
+    // =========================================================================
+    // 7. RIWAYAT RAPAT & FILTER PERIODE
+    // =========================================================================
+    function getFilteredMeetings() {
+      const q = (document.getElementById("filter-search")?.value || "").toLowerCase().trim();
+      const typeFilter = document.getElementById("filter-type")?.value || "";
+      const startFilter = document.getElementById("filter-date-start")?.value || "";
+      const endFilter = document.getElementById("filter-date-end")?.value || "";
+
+      return [...appState.meetings]
+        .filter((m) => {
+          if (typeFilter && m.type !== typeFilter) return false;
+          if (startFilter && (m.date || "") < startFilter) return false;
+          if (endFilter && (m.date || "") > endFilter) return false;
+          if (q) {
+            const hay = `${m.title} ${m.discussion} ${m.decisions} ${m.leader} ${m.secretary} ${m.number}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        })
+        .sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+    }
+
+    window.resetHistoryFilters = function () {
+      document.getElementById("filter-search").value = "";
+      document.getElementById("filter-type").value = "";
+      document.getElementById("filter-date-start").value = "";
+      document.getElementById("filter-date-end").value = "";
+      renderHistoryList();
+    };
+
+    window.renderHistoryList = function () {
+      const typeSelect = document.getElementById("filter-type");
+      const currentVal = typeSelect.value;
+      typeSelect.innerHTML = `<option value="">Semua Jenis Rapat</option>` +
+        (appState.settings.meetingTypes || []).map((t) =>
+          `<option value="${escapeHTML(t)}" ${t === currentVal ? "selected" : ""}>${escapeHTML(t)}</option>`
+        ).join("");
+
+      const list = getFilteredMeetings();
+      const container = document.getElementById("history-list-container");
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl p-10 text-center border border-slate-200">
+            <i class="fa-solid fa-folder-open text-4xl text-slate-300 mb-3"></i>
+            <h3 class="font-bold text-slate-700">Tidak Ada Data Rapat Ditemukan</h3>
+            <p class="text-xs text-slate-500 mt-1">Ubah filter pencarian atau buat agenda rapat baru.</p>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = list.map((m) => {
+        const hadirCount = (m.participants || []).filter((p) => p.status === "Hadir").length;
+        const totalActions = (m.actionItems || []).length;
+        const doneActions = (m.actionItems || []).filter((a) => a.status === "Selesai").length;
+
+        return `
+          <article class="bg-white rounded-2xl shadow-sm border border-slate-200/90 hover:border-madrasah-500 transition flex flex-col justify-between overflow-hidden">
+            <div class="p-5 space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-madrasah-50 text-madrasah-800 border border-madrasah-200">
+                  ${escapeHTML(m.type)}
+                </span>
+                <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">
+                  <i class="fa-regular fa-calendar text-madrasah-700 mr-1"></i>${formatTanggalIndonesia(m.date)}
+                </span>
+              </div>
+
+              <div>
+                ${m.number ? `<p class="text-[11px] font-mono text-slate-400 mb-0.5">No: ${escapeHTML(m.number)}</p>` : ""}
+                <h3 class="text-base font-extrabold text-slate-900 leading-snug">${escapeHTML(m.title)}</h3>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2 text-xs text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100">
+                <div>
+                  <span class="text-slate-400 block text-[11px]">Pimpinan Rapat:</span>
+                  <span class="font-bold text-slate-800">${escapeHTML(m.leader)}</span>
+                </div>
+                <div>
+                  <span class="text-slate-400 block text-[11px]">Notulis:</span>
+                  <span class="font-bold text-slate-800">${escapeHTML(m.secretary)}</span>
+                </div>
+                <div>
+                  <span class="text-slate-400 block text-[11px]">Tempat & Waktu:</span>
+                  <span class="font-medium text-slate-700">${escapeHTML(m.location)} (${escapeHTML(m.timeStart)})</span>
+                </div>
+                <div>
+                  <span class="text-slate-400 block text-[11px]">Kehadiran & Tugas:</span>
+                  <span class="font-semibold text-madrasah-700">${hadirCount} Hadir</span> •
+                  <span class="font-semibold text-amber-700">${doneActions}/${totalActions} Tugas Selesai</span>
+                </div>
+              </div>
+
+              <p class="text-xs text-slate-600 line-clamp-2 leading-relaxed">
+                <strong class="text-slate-800">Keputusan:</strong> ${escapeHTML(m.decisions)}
+              </p>
+            </div>
+
+            <div class="px-5 py-3 bg-slate-50 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
+              <button onclick="openPreviewModal('${m.id}')" class="px-3.5 py-2 rounded-xl bg-madrasah-700 hover:bg-madrasah-800 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
+                <i class="fa-solid fa-file-pdf text-gold-400"></i> Pratinjau & Cetak PDF
+              </button>
+              <div class="flex items-center gap-1.5">
+                <button onclick="editMeeting('${m.id}')" class="px-3 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-semibold flex items-center gap-1 transition">
+                  <i class="fa-solid fa-pen"></i> Edit
+                </button>
+                <button onclick="deleteMeeting('${m.id}')" class="p-2 rounded-xl bg-white hover:bg-rose-50 text-rose-600 border border-slate-300 hover:border-rose-300 text-xs transition" title="Hapus Notulen">
+                  <i class="fa-solid fa-trash-can"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    };
+
+    // =========================================================================
+    // 8. MONITORING TINDAK LANJUT (ALL ACTION ITEMS)
+    // =========================================================================
+    window.renderAllTasksTable = function () {
+      const statusFilter = document.getElementById("task-filter-status").value;
+      const picFilter = document.getElementById("task-filter-pic").value.toLowerCase().trim();
+
+      const rows = [];
+      appState.meetings.forEach((m) => {
+        (m.actionItems || []).forEach((act, idx) => {
+          if (statusFilter && act.status !== statusFilter) return;
+          if (picFilter && !(act.pic || "").toLowerCase().includes(picFilter)) return;
+          rows.push({
+            meetingId: m.id,
+            meetingTitle: m.title,
+            meetingDate: m.date,
+            actionIdx: idx,
+            ...act
+          });
+        });
+      });
+
+      rows.sort((a, b) => (a.deadline || "9999").localeCompare(b.deadline || "9999"));
+
+      const tbody = document.getElementById("all-tasks-tbody");
+      if (rows.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="py-8 text-center text-sm text-slate-400">
+              Tidak ada daftar tugas tindak lanjut yang sesuai filter.
+            </td>
+          </tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map((r, i) => {
+        const badgeStyle =
+          r.status === "Selesai"
+            ? "bg-emerald-50 text-emerald-700 border-emerald-300"
+            : r.status === "Proses"
+            ? "bg-amber-50 text-amber-800 border-amber-300"
+            : "bg-rose-50 text-rose-700 border-rose-300";
+
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="py-3 px-4 text-center font-bold text-slate-500 text-xs">${i + 1}</td>
+            <td class="py-3 px-4 font-semibold text-slate-800">${escapeHTML(r.task)}</td>
+            <td class="py-3 px-4 text-xs text-slate-600">
+              <div class="font-bold text-madrasah-800 line-clamp-1">${escapeHTML(r.meetingTitle)}</div>
+              <div class="text-slate-400">${formatTanggalTanpaHari(r.meetingDate)}</div>
+            </td>
+            <td class="py-3 px-4 text-xs font-bold text-slate-700">${escapeHTML(r.pic)}</td>
+            <td class="py-3 px-4 text-xs font-semibold text-slate-700">${formatTanggalTanpaHari(r.deadline)}</td>
+            <td class="py-3 px-4">
+              <select onchange="quickUpdateActionStatus('${r.meetingId}', ${r.actionIdx}, this.value)"
+                class="w-full px-2.5 py-1.5 rounded-lg border text-xs font-bold outline-none cursor-pointer ${badgeStyle}">
+                <option value="Belum Dikerjakan" ${r.status === "Belum Dikerjakan" ? "selected" : ""}>Belum Dikerjakan</option>
+                <option value="Proses" ${r.status === "Proses" ? "selected" : ""}>Proses</option>
+                <option value="Selesai" ${r.status === "Selesai" ? "selected" : ""}>Selesai</option>
+              </select>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    };
+
+    window.quickUpdateActionStatus = async function (meetingId, actionIdx, newStatus) {
+      const m = appState.meetings.find((item) => item.id === meetingId);
+      if (!m || !m.actionItems || !m.actionItems[actionIdx]) return;
+      m.actionItems[actionIdx].status = newStatus;
+      m.updatedAt = new Date().toISOString();
+      await persistMeetingToCloud(m);
+      renderAllTasksTable();
+      renderDashboard();
+      showToast(`Status tugas diperbarui menjadi "${newStatus}".`);
+    };
+
+    // =========================================================================
+    // 9. CETAK NOTULEN RESMI (A4 LETTERHEAD) & REKAP LAPORAN PERIODE
+    // =========================================================================
+    function buildOfficialLetterheadHTML() {
+      if (!appState.settings.printLetterhead) return "";
+      const s = appState.settings;
+      return `
+        <div style="border-bottom: 3px double #000; padding-bottom: 10px; margin-bottom: 18px; display: flex; align-items: center; gap: 16px;">
+          <div style="width: 74px; height: 74px; flex-shrink: 0;">
+            ${getLogoHTML("w-full h-full object-contain")}
+          </div>
+          <div style="flex: 1; text-align: center; line-height: 1.25;">
+            <div style="font-size: 12pt; font-weight: bold; text-transform: uppercase;">${escapeHTML(s.ministry)}</div>
+            <div style="font-size: 11.5pt; font-weight: bold; text-transform: uppercase;">${escapeHTML(s.office)}</div>
+            <div style="font-size: 14pt; font-weight: bold; text-transform: uppercase; margin-top: 2px;">${escapeHTML(s.schoolName)}</div>
+            <div style="font-size: 9.5pt; font-style: italic; margin-top: 3px;">${escapeHTML(s.address)}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function buildSingleMeetingDocumentHTML(m) {
+      const s = appState.settings;
+      const participants = m.participants || [];
+      const actions = m.actionItems || [];
+
+      const actionSectionHTML = s.printActions
+        ? `
+          <div style="margin-top: 16px;">
+            <div style="font-weight: bold; font-size: 11pt; margin-bottom: 6px; text-transform: uppercase;">
+              C. Rencana Tindak Lanjut & Penanggung Jawab
+            </div>
+            ${
+              actions.length === 0
+                ? `<p style="font-size: 10.5pt; font-style: italic;">Tidak ada catatan tindak lanjut khusus.</p>`
+                : `<table class="print-table" style="width: 100%; border-collapse: collapse; font-size: 10.5pt;">
+                    <thead>
+                      <tr style="background-color: #f3f4f6;">
+                        <th style="border: 1px solid #000; padding: 6px; width: 36px; text-align: center;">No</th>
+                        <th style="border: 1px solid #000; padding: 6px; text-align: left;">Uraian Tugas / Tindak Lanjut</th>
+                        <th style="border: 1px solid #000; padding: 6px; width: 170px; text-align: left;">Penanggung Jawab</th>
+                        <th style="border: 1px solid #000; padding: 6px; width: 115px; text-align: center;">Batas Waktu</th>
+                        <th style="border: 1px solid #000; padding: 6px; width: 95px; text-align: center;">Status</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      ${actions
+                        .map(
+                          (a, idx) => `
+                        <tr>
+                          <td style="border: 1px solid #000; padding: 5px 6px; text-align: center;">${idx + 1}</td>
+                          <td style="border: 1px solid #000; padding: 5px 6px;">${escapeHTML(a.task)}</td>
+                          <td style="border: 1px solid #000; padding: 5px 6px;">${escapeHTML(a.pic)}</td>
+                          <td style="border: 1px solid #000; padding: 5px 6px; text-align: center;">${formatTanggalTanpaHari(a.deadline)}</td>
+                          <td style="border: 1px solid #000; padding: 5px 6px; text-align: center;">${escapeHTML(a.status)}</td>
+                        </tr>`
+                        )
+                        .join("")}
+                    </tbody>
+                  </table>`
+            }
+          </div>
+        `
+        : "";
+
+      const attendanceSectionHTML =
+        s.printAttendance && participants.length > 0
+          ? `
+          <div style="margin-top: 22px;">
+            <div style="font-weight: bold; font-size: 11pt; margin-bottom: 6px; text-transform: uppercase;">
+              D. Daftar Hadir Peserta Rapat
+            </div>
+            <table class="print-table" style="width: 100%; border-collapse: collapse; font-size: 10.5pt;">
+              <thead>
+                <tr style="background-color: #f3f4f6;">
+                  <th style="border: 1px solid #000; padding: 6px; width: 36px; text-align: center;">No</th>
+                  <th style="border: 1px solid #000; padding: 6px; text-align: left;">Nama Peserta</th>
+                  <th style="border: 1px solid #000; padding: 6px; text-align: left;">Jabatan / Unsur</th>
+                  <th style="border: 1px solid #000; padding: 6px; width: 110px; text-align: center;">Keterangan</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${participants
+                  .map(
+                    (p, idx) => `
+                  <tr>
+                    <td style="border: 1px solid #000; padding: 5px 6px; text-align: center;">${idx + 1}</td>
+                    <td style="border: 1px solid #000; padding: 5px 6px;">${escapeHTML(p.name)}</td>
+                    <td style="border: 1px solid #000; padding: 5px 6px;">${escapeHTML(p.role)}</td>
+                    <td style="border: 1px solid #000; padding: 5px 6px; text-align: center;">${escapeHTML(p.status)}</td>
+                  </tr>`
+                  )
+                  .join("")}
+              </tbody>
+            </table>
+          </div>
+        `
+          : "";
+
+      return `
+        <div>
+          ${buildOfficialLetterheadHTML()}
+
+          <div style="text-align: center; margin-bottom: 16px;">
+            <div style="font-size: 13pt; font-weight: bold; text-decoration: underline; text-transform: uppercase;">
+              NOTULEN RAPAT MADRASAH
+            </div>
+            ${m.number ? `<div style="font-size: 10.5pt; margin-top: 2px;">Nomor: ${escapeHTML(m.number)}</div>` : ""}
+            <div style="font-size: 10.5pt; margin-top: 2px;">Tahun Pelajaran ${escapeHTML(s.academicYear)}</div>
+          </div>
+
+          <!-- Tabel Identitas Rapat -->
+          <table style="width: 100%; border-collapse: collapse; font-size: 11pt; margin-bottom: 14px;">
+            <tr>
+              <td style="width: 165px; padding: 3px 0; vertical-align: top;">Agenda / Judul Rapat</td>
+              <td style="width: 14px; padding: 3px 0; vertical-align: top;">:</td>
+              <td style="padding: 3px 0; font-weight: bold;">${escapeHTML(m.title)}</td>
+            </tr>
+            <tr>
+              <td style="padding: 3px 0;">Jenis Rapat</td>
+              <td style="padding: 3px 0;">:</td>
+              <td style="padding: 3px 0;">${escapeHTML(m.type)}</td>
+            </tr>
+            <tr>
+              <td style="padding: 3px 0;">Hari / Tanggal</td>
+              <td style="padding: 3px 0;">:</td>
+              <td style="padding: 3px 0;">${formatTanggalIndonesia(m.date)}</td>
+            </tr>
+            <tr>
+              <td style="padding: 3px 0;">Waktu Pelaksanaan</td>
+              <td style="padding: 3px 0;">:</td>
+              <td style="padding: 3px 0;">Pukul ${escapeHTML(m.timeStart)} s.d. ${escapeHTML(m.timeEnd)}</td>
+            </tr>
+            <tr>
+              <td style="padding: 3px 0;">Tempat Pelaksanaan</td>
+              <td style="padding: 3px 0;">:</td>
+              <td style="padding: 3px 0;">${escapeHTML(m.location)}</td>
+            </tr>
+            <tr>
+              <td style="padding: 3px 0;">Pimpinan Rapat</td>
+              <td style="padding: 3px 0;">:</td>
+              <td style="padding: 3px 0;">${escapeHTML(m.leader)}</td>
+            </tr>
+            <tr>
+              <td style="padding: 3px 0;">Notulis</td>
+              <td style="padding: 3px 0;">:</td>
+              <td style="padding: 3px 0;">${escapeHTML(m.secretary)}</td>
+            </tr>
+            <tr>
+              <td style="padding: 3px 0;">Jumlah Peserta</td>
+              <td style="padding: 3px 0;">:</td>
+              <td style="padding: 3px 0;">${participants.filter((p) => p.status === "Hadir").length} Orang Hadir (dari ${participants.length} Undangan)</td>
+            </tr>
+          </table>
+
+          <!-- Pembahasan -->
+          <div style="margin-top: 12px;">
+            <div style="font-weight: bold; font-size: 11pt; margin-bottom: 5px; text-transform: uppercase;">
+              A. Jalannya Rapat & Catatan Pembahasan
+            </div>
+            <div style="font-size: 11pt; line-height: 1.5; white-space: pre-line; text-align: justify;">${escapeHTML(m.discussion)}</div>
+          </div>
+
+          <!-- Keputusan -->
+          <div style="margin-top: 14px;">
+            <div style="font-weight: bold; font-size: 11pt; margin-bottom: 5px; text-transform: uppercase;">
+              B. Kesimpulan & Hasil Keputusan Rapat
+            </div>
+            <div style="font-size: 11pt; line-height: 1.5; white-space: pre-line; text-align: justify;">${escapeHTML(m.decisions)}</div>
+          </div>
+
+          ${actionSectionHTML}
+          ${attendanceSectionHTML}
+
+          <!-- Kolom Tanda Tangan -->
+          <table style="width: 100%; margin-top: 32px; font-size: 11pt; page-break-inside: avoid;">
+            <tr>
+              <td style="width: 50%; text-align: center; vertical-align: top;">
+                <div>Mengetahui,</div>
+                <div>Kepala ${escapeHTML(s.shortName)}</div>
+                <div style="height: 68px;"></div>
+                <div style="font-weight: bold; text-decoration: underline;">${escapeHTML(s.principalName)}</div>
+                <div>NIP. ${escapeHTML(s.principalNip)}</div>
+              </td>
+              <td style="width: 50%; text-align: center; vertical-align: top;">
+                <div>Koto Berapak, ${formatTanggalTanpaHari(m.date)}</div>
+                <div>Notulis Rapat,</div>
+                <div style="height: 68px;"></div>
+                <div style="font-weight: bold; text-decoration: underline;">${escapeHTML(m.secretary)}</div>
+                <div>&nbsp;</div>
+              </td>
+            </tr>
+          </table>
+        </div>
+      `;
+    }
+
+    window.openPreviewModal = function (meetingId) {
+      const m = appState.meetings.find((item) => item.id === meetingId);
+      if (!m) return;
+      appState.currentPreviewMeetingId = meetingId;
+      const html = buildSingleMeetingDocumentHTML(m);
+      document.getElementById("preview-paper-content").innerHTML = html;
+      document.getElementById("print-area").innerHTML = html;
+
+      const modal = document.getElementById("preview-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    };
+
+    window.closePreviewModal = function () {
+      const modal = document.getElementById("preview-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    };
+
+    window.executePrintFromPreview = function () {
+      window.print();
+    };
+
+    window.printPeriodReport = function () {
+      const filtered = getFilteredMeetings();
+      if (filtered.length === 0) {
+        showToast("Tidak ada data rapat pada filter periode ini untuk dicetak.", "error");
+        return;
+      }
+      const s = appState.settings;
+      const startDate = document.getElementById("filter-date-start").value;
+      const endDate = document.getElementById("filter-date-end").value;
+      const periodLabel =
+        startDate || endDate
+          ? `Periode: ${startDate ? formatTanggalTanpaHari(startDate) : "Awal"} s.d. ${endDate ? formatTanggalTanpaHari(endDate) : "Sekarang"}`
+          : `Tahun Pelajaran ${s.academicYear}`;
+
+      const reportHTML = `
+        <div>
+          ${buildOfficialLetterheadHTML()}
+          <div style="text-align: center; margin-bottom: 16px;">
+            <div style="font-size: 13pt; font-weight: bold; text-decoration: underline; text-transform: uppercase;">
+              REKAPITULASI LAPORAN KEGIATAN RAPAT MADRASAH
+            </div>
+            <div style="font-size: 10.5pt; margin-top: 3px;">${escapeHTML(periodLabel)}</div>
+          </div>
+
+          <table class="print-table" style="width: 100%; border-collapse: collapse; font-size: 10pt;">
+            <thead>
+              <tr style="background-color: #f3f4f6;">
+                <th style="border: 1px solid #000; padding: 6px; width: 32px; text-align: center;">No</th>
+                <th style="border: 1px solid #000; padding: 6px; width: 115px; text-align: left;">Tanggal</th>
+                <th style="border: 1px solid #000; padding: 6px; text-align: left;">Judul & Jenis Rapat</th>
+                <th style="border: 1px solid #000; padding: 6px; width: 145px; text-align: left;">Pimpinan & Notulis</th>
+                <th style="border: 1px solid #000; padding: 6px; text-align: left;">Ringkasan Hasil Keputusan</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${filtered
+                .map(
+                  (m, i) => `
+                <tr>
+                  <td style="border: 1px solid #000; padding: 6px; text-align: center; vertical-align: top;">${i + 1}</td>
+                  <td style="border: 1px solid #000; padding: 6px; vertical-align: top;">${formatTanggalTanpaHari(m.date)}</td>
+                  <td style="border: 1px solid #000; padding: 6px; vertical-align: top;">
+                    <strong>${escapeHTML(m.title)}</strong><br/>
+                    <span style="font-size: 9pt; font-style: italic;">(${escapeHTML(m.type)})</span>
+                  </td>
+                  <td style="border: 1px solid #000; padding: 6px; vertical-align: top;">
+                    Pimpinan: ${escapeHTML(m.leader)}<br/>
+                    Notulis: ${escapeHTML(m.secretary)}
+                  </td>
+                  <td style="border: 1px solid #000; padding: 6px; vertical-align: top; white-space: pre-line;">${escapeHTML(m.decisions)}</td>
+                </tr>`
+                )
+                .join("")}
+            </tbody>
+          </table>
+
+          <table style="width: 100%; margin-top: 32px; font-size: 11pt; page-break-inside: avoid;">
+            <tr>
+              <td style="width: 55%;"></td>
+              <td style="width: 45%; text-align: center;">
+                <div>Koto Berapak, ${formatTanggalTanpaHari(new Date().toISOString().split("T")[0])}</div>
+                <div>Kepala ${escapeHTML(s.shortName)},</div>
+                <div style="height: 65px;"></div>
+                <div style="font-weight: bold; text-decoration: underline;">${escapeHTML(s.principalName)}</div>
+                <div>NIP. ${escapeHTML(s.principalNip)}</div>
+              </td>
+            </tr>
+          </table>
+        </div>
+      `;
+
+      document.getElementById("preview-paper-content").innerHTML = reportHTML;
+      document.getElementById("print-area").innerHTML = reportHTML;
+      const modal = document.getElementById("preview-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    };
+
+    // =========================================================================
+    // 10. PENGATURAN MADRASAH (IDENTITAS, LOGO, GURU, JENIS RAPAT, BACKUP)
+    // =========================================================================
+    function renderSettingsPage() {
+      const s = appState.settings;
+      document.getElementById("set-ministry").value = s.ministry || "";
+      document.getElementById("set-office").value = s.office || "";
+      document.getElementById("set-school-name").value = s.schoolName || "";
+      document.getElementById("set-academic-year").value = s.academicYear || "";
+      document.getElementById("set-address").value = s.address || "";
+      document.getElementById("set-principal-name").value = s.principalName || "";
+      document.getElementById("set-principal-nip").value = s.principalNip || "";
+
+      document.getElementById("opt-print-letterhead").checked = s.printLetterhead !== false;
+      document.getElementById("opt-print-actions").checked = s.printActions !== false;
+      document.getElementById("opt-print-attendance").checked = s.printAttendance !== false;
+
+      document.getElementById("settings-logo-preview").innerHTML = getLogoHTML();
+
+      // Render Staff List
+      const staffContainer = document.getElementById("settings-staff-list");
+      staffContainer.innerHTML = (s.staffList || []).map((st) => `
+        <div class="p-3 flex items-center justify-between gap-2 hover:bg-slate-50">
+          <div>
+            <p class="text-xs font-bold text-slate-800">${escapeHTML(st.name)}</p>
+            <p class="text-[11px] text-slate-500">${escapeHTML(st.role)} ${st.nip ? `• NIP. ${escapeHTML(st.nip)}` : ""}</p>
+          </div>
+          <button type="button" onclick="deleteStaffItem('${st.id}')" class="text-rose-600 hover:text-rose-800 p-1.5 text-xs" title="Hapus">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+        </div>
+      `).join("");
+
+      // Render Meeting Types
+      const typesContainer = document.getElementById("settings-types-list");
+      typesContainer.innerHTML = (s.meetingTypes || []).map((t, idx) => `
+        <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-madrasah-50 text-madrasah-800 border border-madrasah-200">
+          <span>${escapeHTML(t)}</span>
+          <button type="button" onclick="deleteMeetingType(${idx})" class="text-madrasah-600 hover:text-rose-600">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </span>
+      `).join("");
+    }
+
+    window.handleSaveSettings = async function (event) {
+      event.preventDefault();
+      const fullSchool = document.getElementById("set-school-name").value.trim();
+      appState.settings.ministry = document.getElementById("set-ministry").value.trim();
+      appState.settings.office = document.getElementById("set-office").value.trim();
+      appState.settings.schoolName = fullSchool;
+      appState.settings.shortName = fullSchool.replace(/MADRASAH IBTIDAIYAH NEGERI/i, "MIN");
+      appState.settings.academicYear = document.getElementById("set-academic-year").value.trim();
+      appState.settings.address = document.getElementById("set-address").value.trim();
+      appState.settings.principalName = document.getElementById("set-principal-name").value.trim();
+      appState.settings.principalNip = document.getElementById("set-principal-nip").value.trim();
+
+      appState.settings.printLetterhead = document.getElementById("opt-print-letterhead").checked;
+      appState.settings.printActions = document.getElementById("opt-print-actions").checked;
+      appState.settings.printAttendance = document.getElementById("opt-print-attendance").checked;
+
+      await persistSettingsToCloud();
+      refreshAllUI();
+      showToast("Pengaturan identitas dan format notulen madrasah berhasil disimpan!");
+    };
+
+    window.handleLogoUpload = function (event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      if (file.size > 600 * 1024) {
+        showToast("Ukuran file logo maksimal 600 KB.", "error");
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = async function (e) {
+        appState.settings.customLogoBase64 = e.target.result;
+        await persistSettingsToCloud();
+        refreshAllUI();
+        renderSettingsPage();
+        showToast("Logo madrasah berhasil diperbarui!");
+      };
+      reader.readAsDataURL(file);
+    };
+
+    window.resetDefaultLogo = async function () {
+      appState.settings.customLogoBase64 = "";
+      await persistSettingsToCloud();
+      refreshAllUI();
+      renderSettingsPage();
+      showToast("Logo dikembalikan ke logo resmi bawaan.", "info");
+    };
+
+    window.handleAddStaff = async function (event) {
+      event.preventDefault();
+      const name = document.getElementById("new-staff-name").value.trim();
+      const role = document.getElementById("new-staff-role").value.trim();
+      const nip = document.getElementById("new-staff-nip").value.trim();
+      if (!name || !role) return;
+
+      appState.settings.staffList.push({
+        id: "stf-" + Date.now(),
+        name,
+        role,
+        nip
+      });
+
+      document.getElementById("new-staff-name").value = "";
+      document.getElementById("new-staff-role").value = "";
+      document.getElementById("new-staff-nip").value = "";
+
+      await persistSettingsToCloud();
+      renderSettingsPage();
+      populateFormSelects();
+      renderFormParticipants();
+      showToast("Data guru/pegawai berhasil ditambahkan.");
+    };
+
+    window.deleteStaffItem = async function (staffId) {
+      appState.settings.staffList = appState.settings.staffList.filter((s) => s.id !== staffId);
+      await persistSettingsToCloud();
+      renderSettingsPage();
+      populateFormSelects();
+      renderFormParticipants();
+      showToast("Data guru/pegawai dihapus.", "info");
+    };
+
+    window.handleAddMeetingType = async function (event) {
+      event.preventDefault();
+      const input = document.getElementById("new-meeting-type");
+      const val = input.value.trim();
+      if (!val) return;
+      if (!appState.settings.meetingTypes.includes(val)) {
+        appState.settings.meetingTypes.push(val);
+        await persistSettingsToCloud();
+        renderSettingsPage();
+        populateFormSelects();
+        showToast("Jenis rapat baru ditambahkan.");
+      }
+      input.value = "";
+    };
+
+    window.deleteMeetingType = async function (idx) {
+      if (appState.settings.meetingTypes.length <= 1) {
+        showToast("Minimal harus tersedia 1 jenis rapat.", "error");
+        return;
+      }
+      appState.settings.meetingTypes.splice(idx, 1);
+      await persistSettingsToCloud();
+      renderSettingsPage();
+      populateFormSelects();
+      showToast("Kategori jenis rapat dihapus.", "info");
+    };
+
+    window.exportBackupJSON = function () {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        app: "Agenda & Notulen Rapat MIN 5 Pesisir Selatan",
+        settings: appState.settings,
+        meetings: appState.meetings
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Backup_Notulen_MIN5Pessel_${new Date().toISOString().split("T")[0]}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("File cadangan JSON berhasil diunduh.");
+    };
+
+    window.importBackupJSON = function (event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async function (e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed.settings) {
+            appState.settings = { ...DEFAULT_SETTINGS, ...parsed.settings };
+            await persistSettingsToCloud();
+          }
+          if (Array.isArray(parsed.meetings)) {
+            appState.meetings = parsed.meetings;
+            for (const m of appState.meetings) {
+              await persistMeetingToCloud(m);
+            }
+          }
+          refreshAllUI();
+          renderSettingsPage();
+          showToast("Data arsip berhasil dipulihkan dari file backup!");
+        } catch (err) {
+          showToast("Format file JSON tidak valid.", "error");
+        }
+      };
+      reader.readAsText(file);
+    };
+
+    // =========================================================================
+    // 11. REFRESH ALL UI & BOOTSTRAP
+    // =========================================================================
+    function refreshAllUI() {
+      const s = appState.settings;
+      document.getElementById("header-logo-wrapper").innerHTML = getLogoHTML();
+      document.getElementById("header-madrasah-subtitle").textContent = `${s.shortName} • Tahun Pelajaran ${s.academicYear}`;
+      document.getElementById("dash-madrasah-name").textContent = s.shortName;
+      document.getElementById("footer-madrasah-name").textContent = s.shortName;
+
+      renderDashboard();
+      renderHistoryList();
+      renderAllTasksTable();
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      loadFromLocalStorage();
+      resetMeetingForm();
+      refreshAllUI();
+      switchTab("dashboard");
+      initCloudDatabase();
+    });
+  </script>
+</body>
+</html>
